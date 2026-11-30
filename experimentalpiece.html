@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Momo &amp; Pearl — Boutique Boba Shop Prep Counter</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: DM Serif Display, Space Mono, Plus Jakarta Sans, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"DM Serif Display"', 'Georgia', 'serif'],
+            mono: ['"Space Mono"', 'monospace'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+          colors: {
+            cafe: {
+              wall: '#FFF5F7',
+              cream: '#FFFDF9',
+              tile: '#FDF0F3',
+              wood: '#DDA87A',
+              woodDark: '#B97F52',
+              woodDeep: '#8F5B34',
+              cocoa: '#3B2322',
+              cocoaSoft: '#6B4845',
+              pink: '#FFDAE9',
+              berry: '#D85C8A',
+              berryDark: '#B33E6A',
+              matcha: '#6E9B56',
+              gold: '#F5C45E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Cozy Cafe Wall & Ceramic Tile Backsplash */
+    body {
+      background-color: #FFF5F7;
+      color: #3B2322;
+      overflow-x: hidden;
+      transition: background-color 0.45s ease;
+    }
+
+    /* Ceramic Subway Tile Pattern for Shop Backsplash */
+    .cafe-tile-wall {
+      background-color: #FDF0F3;
+      background-image:
+        linear-gradient(to right, rgba(59, 35, 34, 0.08) 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, rgba(59, 35, 34, 0.08) 1.5px, transparent 1.5px);
+      background-size: 44px 24px;
+      transition: background-color 0.45s ease;
+    }
+
+    /* Golden Hour Evening Cafe Lighting Mode */
+    body.golden-hour {
+      background-color: #FBEBD8;
+    }
+    body.golden-hour .cafe-tile-wall {
+      background-color: #F7E2CC;
+    }
+    body.golden-hour .lamp-glow-halo {
+      opacity: 0.9;
+    }
+
+    /* Warm Wooden Countertop Surface */
+    .wooden-countertop {
+      background: linear-gradient(180deg, #E8B98E 0%, #DDA87A 35%, #CE9364 100%);
+      border-top: 2.5px solid #3B2322;
+      box-shadow: inset 0 4px 0 rgba(255, 253, 249, 0.45);
+    }
+
+    /* Tactile Hand-Crafted Card & Button Styling */
+    .shop-card {
+      background-color: #FFFDF9;
+      border: 2px solid #3B2322;
+      border-radius: 18px;
+      box-shadow: 4px 4px 0px #3B2322;
+    }
+
+    .shop-btn {
+      background-color: #FFFDF9;
+      border: 2px solid #3B2322;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0px #3B2322;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+
+    .shop-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #3B2322;
+    }
+
+    .shop-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #3B2322;
+    }
+
+    .shop-btn-active {
+      background-color: #FFDAE9 !important;
+      transform: translate(1px, 1px);
+      box-shadow: 1.5px 1.5px 0px #3B2322 !important;
+    }
+
+    /* Pendant Lamp Gentle Sway */
+    @keyframes lampSway {
+      0%, 100% { transform: rotate(-1.8deg); }
+      50% { transform: rotate(1.8deg); }
+    }
+    .pendant-lamp {
+      transform-origin: top center;
+      animation: lampSway 6.5s ease-in-out infinite;
+    }
+    .pendant-lamp-delayed {
+      transform-origin: top center;
+      animation: lampSway 7.5s ease-in-out infinite reverse;
+    }
+
+    /* Cup Shake Animation */
+    @keyframes bobaShake {
+      0%   { transform: rotate(0deg) translateY(0); }
+      16%  { transform: rotate(-9deg) translateY(-10px); }
+      34%  { transform: rotate(8.5deg) translateY(-14px); }
+      52%  { transform: rotate(-7deg) translateY(-8px); }
+      70%  { transform: rotate(6deg) translateY(-11px); }
+      86%  { transform: rotate(-3deg) translateY(-4px); }
+      100% { transform: rotate(0deg) translateY(0); }
+    }
+    .cup-shaking {
+      animation: bobaShake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+      transform-origin: center 78%;
+    }
+
+    /* Topping Scoop Drop Bounce */
+    @keyframes toppingDrop {
+      0%   { opacity: 0; transform: translateY(-95px) scale(0.75); }
+      65%  { opacity: 1; transform: translateY(6px) scale(1.06); }
+      85%  { transform: translateY(-3px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .topping-bounce {
+      animation: toppingDrop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Heat Seal Stamper Press Animation */
+    @keyframes sealerPress {
+      0%   { transform: translateY(-38px); opacity: 0; }
+      45%  { transform: translateY(0px); opacity: 1; }
+      70%  { transform: translateY(-6px); opacity: 1; }
+      100% { transform: translateY(-38px); opacity: 0; }
+    }
+    .sealer-stamping {
+      animation: sealerPress 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Liquid Smooth Transitions */
+    .liquid-smooth {
+      transition: fill 0.5s ease, opacity 0.45s ease, y 0.35s ease, height 0.35s ease;
+    }
+
+    /* Thermal Ticket Slide Out */
+    @keyframes ticketSlide {
+      0% { opacity: 0; transform: translateY(-18px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .ticket-appear {
+      animation: ticketSlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-cafe-pink selection:text-cafe-cocoa">
+
+  <!-- Toast Banner (Inline Notification) -->
+  <div id="shopToast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 -translate-y-2">
+    <div class="bg-cafe-cocoa text-cafe-cream font-mono text-xs px-4 py-2 rounded-full border-2 border-cafe-cocoa shadow-[3px_3px_0px_#D85C8A] flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-cafe-pink inline-block"></span>
+      <span id="shopToastMsg">ORDER UPDATED</span>
+    </div>
+  </div>
+
+  <!-- SHOP AWNING & HANGING PENDANT LAMPS HEADER -->
+  <header class="relative w-full bg-cafe-cream border-b-2 border-cafe-cocoa z-30">
+    <!-- Cute Scalloped Cafe Awning Trim -->
+    <div class="w-full h-3.5 bg-repeat-x" style="background-image: repeating-linear-gradient(90deg, #FFDAE9 0px, #FFDAE9 28px, #FFFDF9 28px, #FFFDF9 56px); border-bottom: 1.5px solid #3B2322;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Shop Signboard -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-cafe-pink border-2 border-cafe-cocoa shadow-[2.5px_2.5px_0px_#3B2322] flex items-center justify-center">
+          <!-- Cute Bear-Ear Boba Cup Icon -->
+          <svg class="w-6 h-6 text-cafe-cocoa" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9.5" cy="8.5" r="2.5" fill="#FFDAE9" />
+            <circle cx="18.5" cy="8.5" r="2.5" fill="#FFDAE9" />
+            <path d="M16 3L14.5 8.5" />
+            <path d="M7.5 9.5H20.5L19 23.5C18.8 24.6 17.9 25.5 16.8 25.5H11.2C10.1 25.5 9.2 24.6 9 23.5L7.5 9.5Z" fill="#FFFDF9" />
+            <circle cx="11.5" cy="21" r="1.2" fill="currentColor" stroke="none" />
+            <circle cx="16.5" cy="21" r="1.2" fill="currentColor" stroke="none" />
+            <circle cx="14" cy="18.5" r="1.2" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif text-2xl sm:text-[26px] text-cafe-cocoa leading-none tracking-tight">
+              Momo &amp; Pearl
+            </h1>
+            <span class="hidden sm:inline-block font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-cafe-pink border border-cafe-cocoa text-cafe-cocoa">
+              OPEN • PREP COUNTER #1
+            </span>
+          </div>
+          <p class="font-mono text-[11px] text-cafe-cocoaSoft mt-1">
+            HAND-SHAKEN MILK TEA &amp; CUTE CUP ATELIER
+          </p>
+        </div>
+      </div>
+
+      <!-- Cafe Song Switcher, Lighting, Audio & Barista Pick Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Upbeat Cafe Song Switcher -->
+        <div class="flex items-center gap-1 bg-cafe-wall border-2 border-cafe-cocoa rounded-[14px] p-1 shadow-[3px_3px_0px_#3B2322]" role="group" aria-label="Cafe Music Track">
+          <button type="button" data-song="lofi" class="song-track-btn px-2.5 py-1 rounded-[10px] font-mono text-[10px] font-bold transition bg-cafe-pink text-cafe-cocoa">
+            LO-FI
+          </button>
+          <button type="button" data-song="bossa" class="song-track-btn px-2.5 py-1 rounded-[10px] font-mono text-[10px] font-bold transition text-cafe-cocoaSoft hover:text-cafe-cocoa">
+            SUNNY BOSSA
+          </button>
+          <button type="button" data-song="poppy" class="song-track-btn px-2.5 py-1 rounded-[10px] font-mono text-[10px] font-bold transition text-cafe-cocoaSoft hover:text-cafe-cocoa">
+            POPPY CAFE
+          </button>
+        </div>
+
+        <button id="lightingBtn" type="button" class="shop-btn px-3 py-1.5 font-mono text-xs font-bold flex items-center gap-1.5" title="Switch Cafe Lighting">
+          <svg class="w-3.5 h-3.5 text-cafe-berry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <span id="lightingBtnText" class="hidden sm:inline">DAYLIGHT</span>
+        </button>
+
+        <button id="soundBtn" type="button" class="shop-btn shop-btn-active px-3 py-1.5 font-mono text-xs font-bold flex items-center gap-1.5" title="Toggle Cozy Cafe Music & Sound Effects">
+          <svg id="soundIconOn" class="w-3.5 h-3.5 text-cafe-berry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg id="soundIconOff" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+          <span id="soundBtnText">AUDIO: ON</span>
+        </button>
+
+        <button id="surpriseMeBtn" type="button" class="shop-btn bg-cafe-pink px-3.5 py-1.5 font-mono text-xs font-bold flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z" />
+          </svg>
+          <span>BARISTA PICK</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN BOBA SHOP INTERIOR (Tiled Wall + Pendant Lamps + Wooden Prep Counter) -->
+  <main class="flex-1 cafe-tile-wall relative flex flex-col justify-between">
+
+    <!-- Decorative Hanging Pendant Lamps & Ticket Rail Banner -->
+    <div class="pointer-events-none max-w-7xl w-full mx-auto px-6 flex justify-between items-start h-12 overflow-visible">
+      <!-- Left Warm Pendant Lamp -->
+      <svg class="w-24 h-24 -mt-1 pendant-lamp hidden md:block" viewBox="0 0 96 96" fill="none">
+        <circle cx="48" cy="54" r="32" fill="#FFE082" opacity="0.22" class="lamp-glow-halo transition-opacity duration-500" />
+        <line x1="48" y1="0" x2="48" y2="26" stroke="#3B2322" stroke-width="2" />
+        <path d="M28 46 C28 32 68 32 68 46 Z" fill="#FFDAE9" stroke="#3B2322" stroke-width="2" />
+        <ellipse cx="48" cy="46" rx="20" ry="4.5" fill="#FFF3C4" stroke="#3B2322" stroke-width="1.5" />
+        <circle cx="48" cy="48" r="5" fill="#FFE082" />
+      </svg>
+
+      <!-- Hanging Order Ticket Rail Banner -->
+      <div class="mx-auto mt-2 bg-cafe-cream border-2 border-cafe-cocoa rounded-full px-4 py-1 shadow-[2px_2px_0px_#3B2322] flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-cafe-berry"></span>
+        <span class="font-mono text-[11px] font-bold tracking-wide text-cafe-cocoa" id="ticketRailLabel">
+          ORDER #024 • FOR: MIMI
+        </span>
+      </div>
+
+      <!-- Right Warm Pendant Lamp -->
+      <svg class="w-24 h-24 -mt-1 pendant-lamp-delayed hidden md:block" viewBox="0 0 96 96" fill="none">
+        <circle cx="48" cy="54" r="32" fill="#FFE082" opacity="0.22" class="lamp-glow-halo transition-opacity duration-500" />
+        <line x1="48" y1="0" x2="48" y2="26" stroke="#3B2322" stroke-width="2" />
+        <path d="M28 46 C28 32 68 32 68 46 Z" fill="#FFF3C4" stroke="#3B2322" stroke-width="2" />
+        <ellipse cx="48" cy="46" rx="20" ry="4.5" fill="#FFE082" stroke="#3B2322" stroke-width="1.5" />
+        <circle cx="48" cy="48" r="5" fill="#FFDAE9" />
+      </svg>
+    </div>
+
+    <!-- COUNTER WORKSPACE CONTAINER -->
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+      <!-- LEFT SIDE (5 Cols): PREP STATION CUP MAT & HEAT-SEAL MACHINE -->
+      <section class="lg:col-span-5 flex flex-col gap-5 lg:sticky lg:top-20">
+
+        <!-- Cute Cup Prep Mat Card -->
+        <div class="shop-card p-4 sm:p-5 relative overflow-hidden">
+          <!-- Top Bar: Station Tag & Quick Cup Name Input -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-2 border-b-2 border-dashed border-cafe-cocoa/20">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-cafe-pink border border-cafe-cocoa font-mono text-[10px] font-bold">
+                PREP MAT
+              </span>
+              <span class="font-mono text-[11px] text-cafe-cocoaSoft" id="cupStatusBadge">
+                UNSEALED CUP
+              </span>
+            </div>
+
+            <!-- Cup Name Tag Input -->
+            <div class="flex items-center gap-1.5">
+              <label for="cupNameInput" class="font-mono text-[10px] font-bold text-cafe-cocoaSoft">CUP NAME:</label>
+              <input id="cupNameInput" type="text" maxlength="12" value="Mimi" placeholder="Your name"
+                class="w-24 px-2 py-0.5 rounded-lg bg-cafe-wall border-[1.5px] border-cafe-cocoa font-hand text-base font-bold text-cafe-cocoa text-center focus:outline-none focus:bg-cafe-pink/30" />
+            </div>
+          </div>
+
+          <!-- Interactive Cup Stage with Heat-Sealer Bar & Potted Plant Prop -->
+          <div class="relative rounded-2xl bg-gradient-to-b from-cafe-wall to-[#FDE8EE] border-2 border-cafe-cocoa pt-5 pb-4 px-3 flex flex-col items-center justify-center">
+
+            <!-- Heat-Seal Machine Press Bar -->
+            <div id="heatSealerArm" class="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 w-52 h-8 rounded-xl bg-cafe-cream border-2 border-cafe-cocoa shadow-[2px_2px_0px_#3B2322] flex items-center justify-center opacity-0 z-20">
+              <span class="font-mono text-[10px] font-bold text-cafe-berry tracking-widest">★ HEAT SEALING ★</span>
+            </div>
+
+            <!-- Tiny Cute Potted Succulent on Left Edge of Counter -->
+            <svg class="w-12 h-16 absolute bottom-3 left-3 pointer-events-none hidden sm:block" viewBox="0 0 48 64" fill="none">
+              <path d="M14 42 H34 L31 58 C30.8 59.5 29.5 60.5 28 60.5 H20 C18.5 60.5 17.2 59.5 17 58 L14 42 Z" fill="#E8997B" stroke="#3B2322" stroke-width="1.8" />
+              <rect x="12" y="38" width="24" height="5" rx="2" fill="#F2AE93" stroke="#3B2322" stroke-width="1.8" />
+              <path d="M24 38 C24 28 15 26 16 20 C17 15 23 21 24 27" fill="#7FB069" stroke="#3B2322" stroke-width="1.6" />
+              <path d="M24 38 C24 28 33 26 32 20 C31 15 25 21 24 27" fill="#95C67E" stroke="#3B2322" stroke-width="1.6" />
+              <path d="M24 38 V15" stroke="#3B2322" stroke-width="1.6" stroke-linecap="round" />
+              <circle cx="24" cy="14" r="3.5" fill="#FFDAE9" stroke="#3B2322" stroke-width="1.5" />
+            </svg>
+
+            <!-- Fill & Tap Hint Pill -->
+            <div class="w-full flex justify-between items-center px-2 mb-1 text-[10px] font-mono text-cafe-cocoaSoft">
+              <span>FILL: <strong id="fillReadout" class="text-cafe-cocoa">100%</strong></span>
+              <span>TAP CUP TO SHAKE!</span>
+            </div>
+
+            <!-- MAIN ILLUSTRATED CUTE BOBA CUP SVG -->
+            <div id="cupTapZone" role="button" tabindex="0" aria-label="Tap cup to shake and swirl"
+                 class="w-full max-w-[265px] aspect-[3/3.8] cursor-pointer select-none flex items-center justify-center focus:outline-none">
+              <svg id="cuteBobaSvg" viewBox="0 0 320 410" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <!-- Dynamic Clip Path for Selected Cup Shape -->
+                  <clipPath id="activeCupClip">
+                    <path id="cupClipPath" d="M 88 132 L 232 132 L 213 342 C 211 356 200 366 186 366 L 134 366 C 120 366 109 356 107 342 Z" />
+                  </clipPath>
+
+                  <!-- Tea + Milk Blend Gradient -->
+                  <linearGradient id="drinkBlendGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop id="gradStop1" offset="0%" stop-color="#E3A572" />
+                    <stop id="gradStop2" offset="55%" stop-color="#CE8852" />
+                    <stop id="gradStop3" offset="100%" stop-color="#B36B36" />
+                  </linearGradient>
+
+                  <!-- Striped Paper Straw Pattern -->
+                  <pattern id="strawStripePat" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                    <rect width="12" height="12" fill="#FFFDF9" />
+                    <rect width="6" height="12" fill="#D85C8A" />
+                  </pattern>
+
+                  <!-- Gingham Check Pattern for Cafe Sleeve -->
+                  <pattern id="ginghamPat" width="16" height="16" patternUnits="userSpaceOnUse">
+                    <rect width="16" height="16" fill="#FFFDF9" />
+                    <rect width="8" height="8" fill="#FFDAE9" fill-opacity="0.75" />
+                    <rect x="8" y="8" width="8" height="8" fill="#FFDAE9" fill-opacity="0.75" />
+                  </pattern>
+
+                  <!-- Glossy Cup Highlight -->
+                  <linearGradient id="cupGlossGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48" />
+                    <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.10" />
+                    <stop offset="82%" stop-color="#FFFFFF" stop-opacity="0.0" />
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.28" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Coaster / Cup Mat Under Cup -->
+                <ellipse cx="160" cy="376" rx="82" ry="13" fill="#FFDAE9" stroke="#3B2322" stroke-width="2" />
+                <ellipse cx="160" cy="376" rx="72" ry="9" fill="none" stroke="#3B2322" stroke-width="1.2" stroke-dasharray="4 3" />
+
+                <!-- WIDE BOBA STRAW -->
+                <g id="strawGroup" transform="rotate(11 174 125)">
+                  <rect id="strawBody" x="163" y="14" width="24" height="335" rx="4"
+                        fill="#FFDAE9" stroke="#3B2322" stroke-width="2" />
+                  <!-- Straw Shine -->
+                  <line x1="169" y1="20" x2="169" y2="340" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+                  <!-- Cute Heart Topper for Glass Heart Straw -->
+                  <g id="strawHeartTopper" opacity="0" transform="translate(175, 16)">
+                    <path d="M0 6 C-7 -2 -14 4 -7 11 L0 17 L7 11 C14 4 7 -2 0 6 Z" fill="#D85C8A" stroke="#3B2322" stroke-width="1.6" />
+                  </g>
+                </g>
+
+                <!-- CUP BASE FILL SHELL -->
+                <path id="cupBackShape" d="M 88 132 L 232 132 L 213 342 C 211 356 200 366 186 366 L 134 366 C 120 366 109 356 107 342 Z"
+                      fill="#FFFDF9" stroke="#3B2322" stroke-width="2.2" />
+
+                <!-- CLIPPED INTERIOR CONTENTS -->
+                <g clip-path="url(#activeCupClip)">
+                  <!-- 1. Main Tea/Milk Liquid -->
+                  <rect id="liquidFillRect" x="65" y="152" width="190" height="220" fill="url(#drinkBlendGrad)" class="liquid-smooth" />
+
+                  <!-- 2. Creamy Milk Swirl Cloud -->
+                  <rect id="milkSwirlCloud" x="65" y="152" width="190" height="62" fill="#FFFDF9" opacity="0.28" class="liquid-smooth" />
+
+                  <!-- 3. Drizzle Stripes (Brown Sugar Tiger or Strawberry Cloud) -->
+                  <g id="tigerStripesGroup" opacity="0" class="liquid-smooth">
+                    <path id="stripePath1" d="M 84 205 Q 116 226 96 254 T 110 302 T 96 350" fill="none" stroke="#5A2812" stroke-width="13" stroke-linecap="round" opacity="0.82" />
+                    <path id="stripePath2" d="M 234 198 Q 202 222 222 252 T 206 304 T 220 352" fill="none" stroke="#471D0B" stroke-width="14" stroke-linecap="round" opacity="0.84" />
+                    <path id="stripePath3" d="M 134 252 Q 158 274 142 306 T 156 356" fill="none" stroke="#6E3318" stroke-width="9" stroke-linecap="round" opacity="0.58" />
+                  </g>
+
+                  <!-- 4. Shake Swirl Motion Rings -->
+                  <g id="shakeSwirlFx" opacity="0" class="liquid-smooth">
+                    <ellipse cx="160" cy="240" rx="55" ry="12" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.7" />
+                    <ellipse cx="160" cy="278" rx="44" ry="10" fill="none" stroke="#3B2322" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.45" />
+                  </g>
+
+                  <!-- 5. Ice Cubes -->
+                  <g id="cupIceLayer"></g>
+
+                  <!-- 6. Scooped Toppings (Bouncy Drop!) -->
+                  <g id="cupToppingsLayer"></g>
+
+                  <!-- 7. Whipped Cold Foam Crown + Stencil Art -->
+                  <g id="foamCrownLayer" opacity="0" class="liquid-smooth">
+                    <path id="foamCrownBody" d="M 70 148 L 250 148 L 250 180 Q 222 190 195 179 T 140 181 T 70 178 Z"
+                          fill="#FFF9EB" stroke="#3B2322" stroke-width="1.6" />
+                    <!-- Caramelized Torched Crust for Crème Brûlée Foam -->
+                    <path id="bruleeCrustOverlay" d="M 70 148 L 250 148 L 250 157 Q 210 163 160 156 T 70 158 Z"
+                          fill="#C77B30" opacity="0" />
+                    <g id="foamStencilLayer"></g>
+                  </g>
+
+                  <!-- Liquid Top Meniscus Highlight -->
+                  <ellipse id="liquidSurfaceOval" cx="160" cy="152" rx="74" ry="6" fill="#FFFFFF" opacity="0.32" />
+                </g>
+
+                <!-- CUTE PRINTED CUP DECALS & SLEEVES (Drawn on Exterior Glass!) -->
+                <g id="cuteCupPrintLayer"></g>
+
+                <!-- GLOSSY GLASS REFLECTION & CRISP COCOA OUTLINE -->
+                <path id="cupFrontOutline" d="M 88 132 L 232 132 L 213 342 C 211 356 200 366 186 366 L 134 366 C 120 366 109 356 107 342 Z"
+                      fill="url(#cupGlossGrad)" stroke="#3B2322" stroke-width="2.3" />
+
+                <!-- HEAT-SEALED FILM LID (Shows cute custom pattern when sealed!) -->
+                <g id="sealedFilmLid" opacity="0" class="liquid-smooth">
+                  <rect x="82" y="124" width="156" height="9" rx="4" fill="#FFDAE9" stroke="#3B2322" stroke-width="2" />
+                  <path d="M 92 124 C 110 117 210 117 228 124" fill="none" stroke="#D85C8A" stroke-width="2.5" stroke-dasharray="5 3" />
+                </g>
+
+                <!-- CUTE LID SILHOUETTE -->
+                <g id="cupLidLayer"></g>
+              </svg>
+            </div>
+
+            <!-- Interactive Action Buttons Under Cup -->
+            <div class="w-full grid grid-cols-3 gap-2 mt-2">
+              <button id="pourHoldBtn" type="button"
+                class="shop-btn py-2 px-2 bg-cafe-cream font-mono text-[11px] font-bold flex items-center justify-center gap-1 select-none">
+                <svg class="w-3.5 h-3.5 text-cafe-berry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg>
+                <span>HOLD POUR</span>
+              </button>
+
+              <button id="shakeCupBtn" type="button"
+                class="shop-btn py-2 px-2 bg-cafe-cream font-mono text-[11px] font-bold flex items-center justify-center gap-1">
+                <svg class="w-3.5 h-3.5 text-cafe-matcha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                </svg>
+                <span>SHAKE</span>
+              </button>
+
+              <button id="sealCupBtn" type="button"
+                class="shop-btn py-2 px-2 bg-cafe-berry text-cafe-cream font-mono text-[11px] font-bold flex items-center justify-center gap-1">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+                <span>SEAL CUP!</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRINTED BOUTIQUE RECEIPT & LOYALTY PUNCH CARD -->
+        <div id="receiptCardBox" class="shop-card p-4 sm:p-5 bg-cafe-cream relative">
+          <div class="flex items-center justify-between border-b-2 border-dashed border-cafe-cocoa/30 pb-2.5 mb-3">
+            <div>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-cafe-berry">MOMO &amp; PEARL RECEIPT</span>
+              <h3 id="receiptTitle" class="font-serif text-xl text-cafe-cocoa leading-tight mt-0.5">
+                Brown Sugar Tiger Assam Boba
+              </h3>
+            </div>
+            <span id="sealedBadgeStamp" class="hidden px-2.5 py-1 rounded-lg border-2 border-cafe-berry text-cafe-berry font-mono text-[10px] font-bold uppercase transform -rotate-6 bg-cafe-pink/35">
+              SEALED ★
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 font-mono text-[11px] pb-3 border-b-2 border-dashed border-cafe-cocoa/30">
+            <div class="text-cafe-cocoaSoft">CUP STYLE:</div>
+            <div id="recCupStyle" class="font-bold text-right">BEAR EAR DOME</div>
+
+            <div class="text-cafe-cocoaSoft">TEA &amp; MILK:</div>
+            <div id="recTeaMilk" class="font-bold text-right">ASSAM + TIGER SWIRL</div>
+
+            <div class="text-cafe-cocoaSoft">ICE / SWEET:</div>
+            <div id="recIceSweet" class="font-bold text-right">REGULAR / 70%</div>
+
+            <div class="text-cafe-cocoaSoft">COLD FOAM:</div>
+            <div id="recFoam" class="font-bold text-right">NONE</div>
+
+            <div class="text-cafe-cocoaSoft">TOPPINGS:</div>
+            <div id="recToppings" class="font-bold text-right text-cafe-berry">TAPIOCA PEARLS</div>
+          </div>
+
+          <!-- Barista Tasting Note Pill -->
+          <div class="py-2.5 px-3 mt-3 rounded-xl bg-cafe-wall border border-cafe-cocoa/20 font-mono text-[11px] text-cafe-cocoaSoft">
+            <span class="font-bold text-cafe-cocoa">TASTING NOTE:</span>
+            <span id="tastingNoteText">Velvety caramel depth with warm chewy pearls.</span>
+          </div>
+
+          <!-- Loyalty Punch Card Strip -->
+          <div class="mt-3 pt-2.5 border-t-2 border-dashed border-cafe-cocoa/30 flex items-center justify-between gap-2">
+            <span class="font-mono text-[10px] font-bold text-cafe-cocoaSoft">STAMP CARD (<span id="punchCountText">0</span>/5):</span>
+            <div id="loyaltyPunchesRow" class="flex items-center gap-1.5">
+              <!-- 5 Punch Circles rendered by JS -->
+            </div>
+          </div>
+
+          <div class="pt-3 flex items-center gap-2.5">
+            <button id="downloadCardBtn" type="button"
+              class="w-full shop-btn bg-cafe-pink py-2.5 px-3 font-mono text-xs font-bold flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>SAVE DRINK CARD (PNG)</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT SIDE (7 Cols): 4-STATION BOBA COUNTER WORKFLOW -->
+      <section class="lg:col-span-7 flex flex-col gap-5">
+
+        <!-- Interactive 4-Station Counter Step Tabs -->
+        <nav aria-label="Boba Counter Stations" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button type="button" data-station="1" class="station-tab shop-btn shop-btn-active p-3 text-left flex flex-col gap-0.5">
+            <span class="font-mono text-[10px] font-bold text-cafe-berry">STATION 01</span>
+            <span class="font-serif text-base text-cafe-cocoa">Cup &amp; Name</span>
+          </button>
+          <button type="button" data-station="2" class="station-tab shop-btn p-3 text-left flex flex-col gap-0.5">
+            <span class="font-mono text-[10px] font-bold text-cafe-berry">STATION 02</span>
+            <span class="font-serif text-base text-cafe-cocoa">Topping Jars</span>
+          </button>
+          <button type="button" data-station="3" class="station-tab shop-btn p-3 text-left flex flex-col gap-0.5">
+            <span class="font-mono text-[10px] font-bold text-cafe-berry">STATION 03</span>
+            <span class="font-serif text-base text-cafe-cocoa">Tea &amp; Milk</span>
+          </button>
+          <button type="button" data-station="4" class="station-tab shop-btn p-3 text-left flex flex-col gap-0.5">
+            <span class="font-mono text-[10px] font-bold text-cafe-berry">STATION 04</span>
+            <span class="font-serif text-base text-cafe-cocoa">Foam &amp; Seal</span>
+          </button>
+        </nav>
+
+        <!-- STATION 01 PANEL: CUP SILHOUETTE, CUTE PRINTS & STRAWS -->
+        <div id="stationPanel1" class="station-panel shop-card p-5 sm:p-6 space-y-6">
+          <div class="flex items-center justify-between border-b-2 border-cafe-cocoa/15 pb-3">
+            <div>
+              <span class="font-mono text-[10px] font-bold text-cafe-berry uppercase">STEP 1 OF 4 • CUP RACK</span>
+              <h2 class="font-serif text-2xl text-cafe-cocoa">Pick Your Cute Cup &amp; Straw</h2>
+            </div>
+            <button type="button" data-next-station="2" class="next-station-btn shop-btn bg-cafe-pink px-3.5 py-1.5 font-mono text-xs font-bold">
+              NEXT: JARS →
+            </button>
+          </div>
+
+          <!-- 1A. Cup Silhouette Selector -->
+          <div>
+            <label class="block font-mono text-xs font-bold uppercase text-cafe-cocoa mb-2.5">
+              1. Cup Silhouette &amp; Lid
+            </label>
+            <div id="cupShapeGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- 1B. Cute Cup Print / Sleeve Selector -->
+          <div>
+            <label class="block font-mono text-xs font-bold uppercase text-cafe-cocoa mb-2.5">
+              2. Cute Cup Print &amp; Sleeve Design
+            </label>
+            <div id="cupPrintGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- 1C. Cute Straw Selector -->
+          <div>
+            <label class="block font-mono text-xs font-bold uppercase text-cafe-cocoa mb-2.5">
+              3. Wide Boba Straw Style
+            </label>
+            <div id="strawStyleGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- STATION 02 PANEL: ILLUSTRATED GLASS TOPPING JARS ON COUNTER -->
+        <div id="stationPanel2" class="station-panel hidden shop-card p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-cafe-cocoa/15 pb-3">
+            <div>
+              <span class="font-mono text-[10px] font-bold text-cafe-berry uppercase">STEP 2 OF 4 • TOPPING BAR</span>
+              <h2 class="font-serif text-2xl text-cafe-cocoa">Scoop From Glass Counter Jars</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="emptyToppingsBtn" type="button" class="font-mono text-xs underline text-cafe-berry font-bold">
+                CLEAR SCOOPS
+              </button>
+              <button type="button" data-next-station="3" class="next-station-btn shop-btn bg-cafe-pink px-3.5 py-1.5 font-mono text-xs font-bold">
+                NEXT: TEA →
+              </button>
+            </div>
+          </div>
+
+          <p class="font-mono text-xs text-cafe-cocoaSoft">
+            Tap any glass apothecary jar below to scoop toppings straight into the bottom of your cup!
+          </p>
+
+          <!-- Illustrated Glass Jars Grid -->
+          <div id="toppingJarsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- STATION 03 PANEL: TEA BREWER, MILK DISPENSER, ICE & SWEETNESS -->
+        <div id="stationPanel3" class="station-panel hidden shop-card p-5 sm:p-6 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-cafe-cocoa/15 pb-3">
+            <div>
+              <span class="font-mono text-[10px] font-bold text-cafe-berry uppercase">STEP 3 OF 4 • BREW STATION</span>
+              <h2 class="font-serif text-2xl text-cafe-cocoa">Fresh Tea, Milk, Ice &amp; Sugar</h2>
+            </div>
+            <button type="button" data-next-station="4" class="next-station-btn shop-btn bg-cafe-pink px-3.5 py-1.5 font-mono text-xs font-bold">
+              NEXT: SEAL →
+            </button>
+          </div>
+
+          <!-- Tea Base Selection -->
+          <div>
+            <label class="block font-mono text-xs font-bold uppercase text-cafe-cocoa mb-2">
+              1. Freshly Brewed Tea Base
+            </label>
+            <div id="teaBaseGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Milk & Creamer Selection -->
+          <div>
+            <label class="block font-mono text-xs font-bold uppercase text-cafe-cocoa mb-2">
+              2. Milk &amp; Drizzle Swirl
+            </label>
+            <div id="milkBaseGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Ice & Sweetness Calibration -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div>
+              <div class="flex justify-between font-mono text-xs font-bold mb-1.5">
+                <span>3. ICE LEVEL</span>
+                <span id="iceBadgeLabel" class="text-cafe-berry">REGULAR</span>
+              </div>
+              <div id="iceLevelRow" class="grid grid-cols-4 gap-1.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-mono text-xs font-bold mb-1.5">
+                <span>4. SWEETNESS</span>
+                <span id="sweetBadgeLabel" class="text-cafe-berry">70%</span>
+              </div>
+              <div id="sweetLevelRow" class="grid grid-cols-5 gap-1.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STATION 04 PANEL: WHIPPED COLD FOAM BAR, LATTE STENCILS & HEAT-SEAL MACHINE -->
+        <div id="stationPanel4" class="station-panel hidden shop-card p-5 sm:p-6 space-y-6">
+          <div class="flex items-center justify-between border-b-2 border-cafe-cocoa/15 pb-3">
+            <div>
+              <span class="font-mono text-[10px] font-bold text-cafe-berry uppercase">STEP 4 OF 4 • FINISHING COUNTER</span>
+              <h2 class="font-serif text-2xl text-cafe-cocoa">Whipped Foam Bar &amp; Heat-Seal</h2>
+            </div>
+            <button type="button" data-next-station="1" class="next-station-btn shop-btn bg-cafe-cream px-3 py-1.5 font-mono text-xs font-bold">
+              ↺ START OVER
+            </button>
+          </div>
+
+          <!-- Multi-Flavor Cold Foam Bar + Stencil Art Option -->
+          <div class="p-4 rounded-2xl bg-cafe-wall border-2 border-cafe-cocoa space-y-3.5">
+            <div>
+              <span class="block font-mono text-xs font-bold uppercase text-cafe-cocoa">
+                1. Whipped Cold Foam Crown
+              </span>
+              <p class="font-mono text-[11px] text-cafe-cocoaSoft mt-0.5">
+                Choose a velvety cold foam cloud to float on top of your drink
+              </p>
+            </div>
+
+            <div id="foamOptionsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Stencil Art Picker (Visible when any Foam is Selected) -->
+            <div id="foamStencilPicker" class="hidden pt-3 border-t border-dashed border-cafe-cocoa/25">
+              <span class="block font-mono text-[10px] font-bold uppercase text-cafe-cocoaSoft mb-2">
+                2. SELECT FOAM DUSTING STENCIL:
+              </span>
+              <div id="stencilBtnRow" class="grid grid-cols-4 gap-2">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Counter Machine Steps -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="p-3.5 rounded-2xl border-2 border-cafe-cocoa bg-cafe-cream flex flex-col justify-between gap-3">
+              <div>
+                <span class="font-mono text-[10px] font-bold text-cafe-berry">ACTION A</span>
+                <h3 class="font-serif text-lg text-cafe-cocoa">Pour to Top</h3>
+                <p class="font-mono text-[11px] text-cafe-cocoaSoft mt-1">Hold the pour button to top off your cup.</p>
+              </div>
+              <button id="stationPourBtn" type="button" class="shop-btn bg-cafe-wall py-2 font-mono text-xs font-bold w-full select-none">
+                HOLD TO POUR
+              </button>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border-2 border-cafe-cocoa bg-cafe-cream flex flex-col justify-between gap-3">
+              <div>
+                <span class="font-mono text-[10px] font-bold text-cafe-matcha">ACTION B</span>
+                <h3 class="font-serif text-lg text-cafe-cocoa">Hand Shake</h3>
+                <p class="font-mono text-[11px] text-cafe-cocoaSoft mt-1">Swirl the tea, milk &amp; ice cubes together.</p>
+              </div>
+              <button id="stationShakeBtn" type="button" class="shop-btn bg-cafe-wall py-2 font-mono text-xs font-bold w-full">
+                SHAKE DRINK
+              </button>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border-2 border-cafe-cocoa bg-cafe-pink/40 flex flex-col justify-between gap-3">
+              <div>
+                <span class="font-mono text-[10px] font-bold text-cafe-berry">ACTION C</span>
+                <h3 class="font-serif text-lg text-cafe-cocoa">Heat-Seal Lid</h3>
+                <p class="font-mono text-[11px] text-cafe-cocoaSoft mt-1">Stamp a custom lid &amp; earn a punch!</p>
+              </div>
+              <button id="stationSealBtn" type="button" class="shop-btn bg-cafe-berry text-cafe-cream py-2 font-mono text-xs font-bold w-full">
+                STAMP &amp; SEAL!
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- WARM WOODEN SHOP COUNTERTOP BASE BAR -->
+    <div class="wooden-countertop w-full h-9 mt-auto flex items-center justify-center px-4">
+      <span class="font-mono text-[10px] font-bold tracking-widest text-cafe-cocoa/80 uppercase">
+        MOMO &amp; PEARL BOBA COUNTER • HANDCRAFTED TO ORDER
+      </span>
+    </div>
+  </main>
+
+  <!-- Hidden High-Resolution Canvas for Downloadable Drink Card PNG -->
+  <canvas id="drinkCardCanvas" width="800" height="1040" class="hidden"></canvas>
+
+  <script>
+    /**
+     * MOMO & PEARL — BOUTIQUE BOBA SHOP PREP COUNTER
+     */
+
+    // --- 1. SHOP CATALOG DATA ---
+    const CUP_SHAPES = [
+      {
+        id: 'bear',
+        name: 'Bear Ear Dome',
+        tag: 'POPULAR',
+        path: 'M 88 132 L 232 132 L 213 342 C 211 356 200 366 186 366 L 134 366 C 120 366 109 356 107 342 Z'
+      },
+      {
+        id: 'bunny',
+        name: 'Bunny Ear Dome',
+        tag: 'NEW',
+        path: 'M 90 132 L 230 132 L 212 342 C 210 356 199 366 185 366 L 135 366 C 121 366 110 356 108 342 Z'
+      },
+      {
+        id: 'chubby',
+        name: 'Chubby Belly',
+        tag: 'ROUND',
+        path: 'M 94 134 L 226 134 C 248 210 244 305 214 352 C 205 364 192 368 178 368 L 142 368 C 128 368 115 364 106 352 C 76 305 72 210 94 134 Z'
+      },
+      {
+        id: 'ribbon',
+        name: 'Ribbon Tall',
+        tag: 'SLIM',
+        path: 'M 96 126 L 224 126 L 208 350 C 207 360 198 368 188 368 L 132 368 C 122 368 113 360 112 350 Z'
+      }
+    ];
+
+    const CUP_PRINTS = [
+      { id: 'strawberry', name: 'Strawberry Bow', sub: 'BERRIES & RIBBONS' },
+      { id: 'kitty', name: 'Bearcat Face', sub: 'EARS & WHISKERS' },
+      { id: 'cloud', name: 'Sleepy Cloud', sub: 'STARS & MOON' },
+      { id: 'gingham', name: 'Gingham Sleeve', sub: 'CUSTOM NAME TAG' }
+    ];
+
+    const STRAW_STYLES = [
+      { id: 'pink', name: 'Strawberry Pink', color: '#FFDAE9' },
+      { id: 'matcha', name: 'Matcha Green', color: '#A3C98B' },
+      { id: 'striped', name: 'Striped Paper', color: 'url(#strawStripePat)' },
+      { id: 'heartglass', name: 'Heart Glass', color: '#E6F4F8' }
+    ];
+
+    const TOPPING_JARS = [
+      { id: 'pearls', name: 'Brown Sugar Pearls', sub: 'WARM & CHEWY', color: '#3B2322', highlight: '#9B7268' },
+      { id: 'lychee', name: 'Lychee Jelly', sub: 'FLORAL CUBES', color: '#FFF5F7', highlight: '#FFFFFF' },
+      { id: 'pudding', name: 'Egg Custard Pudding', sub: 'SILKY CARAMEL', color: '#F5C45E', highlight: '#FFE7A3' },
+      { id: 'popping', name: 'Strawberry Popping', sub: 'JUICY BURST', color: '#E0537A', highlight: '#FFC2D4' },
+      { id: 'crystal', name: 'Crystal Agar Boba', sub: 'BOUNCY PEARLS', color: '#EFE6DC', highlight: '#FFFFFF' },
+      { id: 'aloe', name: 'Aloe Vera Cubes', sub: 'CRISP & LIGHT', color: '#BDE0B4', highlight: '#E8F7E4' }
+    ];
+
+    const TEA_BASES = [
+      { id: 'assam', name: 'Assam Black', note: 'Malty & rich', clear: ['#9E4427', '#7E3118', '#5E210E'], milk: ['#DE9F6B', '#C9844E', '#B06A35'] },
+      { id: 'matcha', name: 'Uji Matcha', note: 'Kyoto green tea', clear: ['#6B9949', '#547D36', '#3E6126'], milk: ['#A7CA87', '#8FB56E', '#759B54'] },
+      { id: 'oolong', name: 'Roasted Oolong', note: 'Toasty & smooth', clear: ['#BA7132', '#9C5921', '#7D4214'], milk: ['#E3B586', '#D19E6B', '#BA834E'] },
+      { id: 'taro', name: 'Velvet Taro', note: 'Sweet vanilla root', clear: ['#9B7EC4', '#8264AD', '#694C94'], milk: ['#CEBCE8', '#B8A2D9', '#A188C7'] },
+      { id: 'jasmine', name: 'Jasmine Green', note: 'Floral & crisp', clear: ['#D6C463', '#BFA949', '#A38E33'], milk: ['#EBE1AD', '#DCD092', '#C9BA77'] },
+      { id: 'hibiscus', name: 'Strawberry Hibiscus', note: 'Tart ruby berry', clear: ['#D44260', '#B52D49', '#941D36'], milk: ['#F2ABC0', '#E68EA8', '#D6708E'] }
+    ];
+
+    const MILK_OPTIONS = [
+      { id: 'whole', name: 'Fresh Whole Milk', isMilky: true, cloud: 0.26, drizzle: null, tag: 'Creamy' },
+      { id: 'oat', name: 'Barista Oat Milk', isMilky: true, cloud: 0.35, drizzle: null, tag: 'Oat Cloud' },
+      { id: 'tiger', name: 'Brown Sugar Tiger', isMilky: true, cloud: 0.20, drizzle: 'caramel', tag: 'Brown Sugar Tiger' },
+      { id: 'berryswirl', name: 'Strawberry Drizzle', isMilky: true, cloud: 0.24, drizzle: 'berry', tag: 'Berry Swirl' },
+      { id: 'hokkaido', name: 'Hokkaido Cream', isMilky: true, cloud: 0.42, drizzle: null, tag: 'Hokkaido' },
+      { id: 'clear', name: 'Fruit Tea Splash', isMilky: false, cloud: 0, drizzle: null, tag: 'Iced Fruit' }
+    ];
+
+    const ICE_OPTIONS = [
+      { id: 'none', label: 'NO ICE', count: 0 },
+      { id: 'less', label: 'LESS', count: 3 },
+      { id: 'regular', label: 'REGULAR', count: 6 },
+      { id: 'extra', label: 'EXTRA', count: 9 }
+    ];
+
+    const SWEET_OPTIONS = ['0%', '30%', '50%', '70%', '100%'];
+
+    const FOAM_OPTIONS = [
+      { id: 'none', name: 'No Foam', sub: 'CLEAN TOP', fill: 'transparent', brulee: false },
+      { id: 'cheese', name: 'Salted Cheese Foam', sub: 'SAVORY CREAM', fill: '#FFF9EB', brulee: false },
+      { id: 'strawberry', name: 'Strawberry Cloud', sub: 'SWEET BERRY WHIP', fill: '#FFD6E5', brulee: false },
+      { id: 'matcha', name: 'Uji Matcha Foam', sub: 'EARTHY GREEN WHIP', fill: '#CBE3B8', brulee: false },
+      { id: 'brulee', name: 'Crème Brûlée Foam', sub: 'TORCHED CUSTARD', fill: '#FDE8B9', brulee: true },
+      { id: 'taro', name: 'Taro Velvet Foam', sub: 'SWEET UBE CLOUD', fill: '#E3D4F5', brulee: false }
+    ];
+
+    const FOAM_STENCILS = [
+      { id: 'bear', label: 'BEARCAT' },
+      { id: 'heart', label: 'HEART' },
+      { id: 'star', label: 'STAR' },
+      { id: 'sprinkles', label: 'SPRINKLES' }
+    ];
+
+    // --- 2. STATE ---
+    const state = {
+      activeStation: 1,
+      cupShape: 'bear',
+      cupPrint: 'strawberry',
+      strawStyle: 'pink',
+      cupName: 'Mimi',
+      toppings: ['pearls'],
+      lastAddedTopping: null,
+      tea: 'assam',
+      milk: 'tiger',
+      ice: 'regular',
+      sweetness: '70%',
+      foamType: 'none',
+      foamStencil: 'bear',
+      fillPercent: 100,
+      isSealed: false,
+      isShaken: false,
+      orderNo: 24,
+      punches: 0,
+      goldenHour: false,
+      soundOn: true,
+      songTrack: 'lofi' // 'lofi' | 'bossa' | 'poppy'
+    };
+
+    // --- 3. COZY CAFE AMBIENCE, UPBEAT SONGS & SOUND EFFECTS ENGINE ---
+    const CafeAudio = {
+      ctx: null,
+      masterGain: null,
+      ambienceStarted: false,
+      loopTimer: null,
+      clinkTimer: null,
+      stepIndex: 0,
+
+      init() {
+        if (!state.soundOn) return null;
+        if (!this.ctx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return null;
+          this.ctx = new AudioContextClass();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.setValueAtTime(0.85, this.ctx.currentTime);
+          this.masterGain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+        if (!this.ambienceStarted && this.ctx.state === 'running') {
+          this.startCafeAmbience();
+        }
+        return this.ctx;
+      },
+
+      clearMusicLoops() {
+        if (this.loopTimer) {
+          clearInterval(this.loopTimer);
+          this.loopTimer = null;
+        }
+      },
+
+      startMusicLoop() {
+        this.clearMusicLoops();
+        if (!this.ctx || !state.soundOn) return;
+        this.stepIndex = 0;
+
+        if (state.songTrack === 'lofi') {
+          const chords = [
+            [174.61, 220.00, 261.63, 329.63], // Fmaj7
+            [164.81, 196.00, 246.94, 293.66], // Em7
+            [146.83, 174.61, 220.00, 261.63], // Dm7
+            [130.81, 196.00, 246.94, 329.63]  // Cmaj7
+          ];
+
+          const tickLofi = () => {
+            if (!state.soundOn || !this.ctx || this.ctx.state !== 'running') return;
+            const chord = chords[this.stepIndex % chords.length];
+            this.stepIndex++;
+            const now = this.ctx.currentTime;
+            chord.forEach((freq, idx) => {
+              const osc = this.ctx.createOscillator();
+              const g = this.ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+              g.gain.setValueAtTime(0.0001, now + idx * 0.06);
+              g.gain.linearRampToValueAtTime(0.032, now + idx * 0.06 + 0.25);
+              g.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.06 + 3.4);
+              osc.connect(g);
+              g.connect(this.masterGain);
+              osc.start(now + idx * 0.06);
+              osc.stop(now + idx * 0.06 + 3.5);
+            });
+          };
+
+          tickLofi();
+          this.loopTimer = setInterval(tickLofi, 3800);
+        } else if (state.songTrack === 'bossa') {
+          // Sunny Bossa Cafe: upbeat syncopated 8th-note groove (132 BPM -> ~225ms per 8th)
+          const bars = [
+            { bass: [130.81, 196.00], melody: [523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, null] }, // Cmaj7
+            { bass: [146.83, 220.00], melody: [587.33, 698.46, 880.00, 783.99, 659.25, 587.33, 698.46, null] }, // Dm9
+            { bass: [164.81, 246.94], melody: [659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 587.33, null] }, // Em7
+            { bass: [174.61, 220.00], melody: [698.46, 880.00, 1046.50, 880.00, 783.99, 659.25, 587.33, 493.88] } // Fmaj7 -> G7
+          ];
+
+          const tickBossa = () => {
+            if (!state.soundOn || !this.ctx || this.ctx.state !== 'running') return;
+            const barIdx = Math.floor(this.stepIndex / 8) % bars.length;
+            const beatInBar = this.stepIndex % 8;
+            const bar = bars[barIdx];
+            this.stepIndex++;
+            const now = this.ctx.currentTime;
+
+            // Bouncy bossa bass on 0, 3, 4, 7
+            if ([0, 3, 4, 7].includes(beatInBar)) {
+              const bFreq = bar.bass[beatInBar === 0 || beatInBar === 4 ? 0 : 1];
+              const bassOsc = this.ctx.createOscillator();
+              const bassGain = this.ctx.createGain();
+              bassOsc.type = 'sine';
+              bassOsc.frequency.setValueAtTime(bFreq, now);
+              bassGain.gain.setValueAtTime(0.001, now);
+              bassGain.gain.linearRampToValueAtTime(0.085, now + 0.02);
+              bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+              bassOsc.connect(bassGain);
+              bassGain.connect(this.masterGain);
+              bassOsc.start(now);
+              bassOsc.stop(now + 0.25);
+            }
+
+            // Light shaker tick on off-beats
+            if (beatInBar % 2 === 1) {
+              this.playTone(3400 + (beatInBar * 180), 0.035, 'triangle', 0.022);
+            }
+
+            // Bright marimba/ Rhodes melody note
+            const mFreq = bar.melody[beatInBar];
+            if (mFreq) {
+              const mOsc = this.ctx.createOscillator();
+              const mGain = this.ctx.createGain();
+              mOsc.type = 'triangle';
+              mOsc.frequency.setValueAtTime(mFreq, now);
+              mGain.gain.setValueAtTime(0.001, now);
+              mGain.gain.linearRampToValueAtTime(0.052, now + 0.015);
+              mGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+              mOsc.connect(mGain);
+              mGain.connect(this.masterGain);
+              mOsc.start(now);
+              mOsc.stop(now + 0.27);
+            }
+          };
+
+          tickBossa();
+          this.loopTimer = setInterval(tickBossa, 225);
+        } else if (state.songTrack === 'poppy') {
+          // Poppy Cafe: peppy bright major synth/bell groove (142 BPM -> ~210ms per 8th)
+          const pattern = [
+            { bass: 261.63, lead: 523.25 }, // C5
+            { bass: 261.63, lead: 659.25 }, // E5
+            { bass: 329.63, lead: 783.99 }, // G5
+            { bass: 392.00, lead: 880.00 }, // A5
+            { bass: 349.23, lead: 783.99 }, // F -> G5
+            { bass: 349.23, lead: 698.46 }, // F5
+            { bass: 392.00, lead: 659.25 }, // G -> E5
+            { bass: 392.00, lead: 587.33 }  // G -> D5
+          ];
+
+          const tickPoppy = () => {
+            if (!state.soundOn || !this.ctx || this.ctx.state !== 'running') return;
+            const item = pattern[this.stepIndex % pattern.length];
+            const isDownbeat = this.stepIndex % 2 === 0;
+            this.stepIndex++;
+            const now = this.ctx.currentTime;
+
+            // Upbeat walking bass
+            const bOsc = this.ctx.createOscillator();
+            const bGain = this.ctx.createGain();
+            bOsc.type = 'sine';
+            bOsc.frequency.setValueAtTime(item.bass, now);
+            bGain.gain.setValueAtTime(0.001, now);
+            bGain.gain.linearRampToValueAtTime(isDownbeat ? 0.08 : 0.05, now + 0.015);
+            bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+            bOsc.connect(bGain);
+            bGain.connect(this.masterGain);
+            bOsc.start(now);
+            bOsc.stop(now + 0.2);
+
+            // Sparkly cafe bell melody
+            const lOsc = this.ctx.createOscillator();
+            const lGain = this.ctx.createGain();
+            lOsc.type = 'sine';
+            lOsc.frequency.setValueAtTime(item.lead, now);
+            lGain.gain.setValueAtTime(0.001, now);
+            lGain.gain.linearRampToValueAtTime(0.055, now + 0.012);
+            lGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            lOsc.connect(lGain);
+            lGain.connect(this.masterGain);
+            lOsc.start(now);
+            lOsc.stop(now + 0.23);
+          };
+
+          tickPoppy();
+          this.loopTimer = setInterval(tickPoppy, 210);
+        }
+      },
+
+      setSongTrack(track) {
+        state.songTrack = track;
+        document.querySelectorAll('.song-track-btn').forEach(btn => {
+          const active = btn.dataset.song === track;
+          btn.classList.toggle('bg-cafe-pink', active);
+          btn.classList.toggle('text-cafe-cocoa', active);
+          btn.classList.toggle('text-cafe-cocoaSoft', !active);
+        });
+        if (state.soundOn) {
+          this.init();
+          if (this.ctx && this.ctx.state === 'running') {
+            this.startMusicLoop();
+          }
+        }
+      },
+
+      startCafeAmbience() {
+        if (this.ambienceStarted || !this.ctx) return;
+        this.ambienceStarted = true;
+
+        // 1. Soft Warm Cafe Room Air / Espresso Bar Hum
+        const bufferSize = this.ctx.sampleRate * 3;
+        const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.025;
+          b6 = white * 0.115926;
+        }
+
+        const whiteNoise = this.ctx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+        whiteNoise.loop = true;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(340, this.ctx.currentTime);
+
+        const roomGain = this.ctx.createGain();
+        roomGain.gain.setValueAtTime(0.11, this.ctx.currentTime);
+
+        whiteNoise.connect(filter);
+        filter.connect(roomGain);
+        roomGain.connect(this.masterGain);
+        whiteNoise.start();
+
+        // 2. Start Selected Cafe Music Loop
+        this.startMusicLoop();
+
+        // 3. Occasional Gentle Distant Ceramic Cup Clink
+        this.clinkTimer = setInterval(() => {
+          if (!state.soundOn || !this.ctx || this.ctx.state !== 'running') return;
+          if (Math.random() > 0.55) {
+            this.playTone(2150 + Math.random() * 450, 0.09, 'sine', 0.022);
+            setTimeout(() => {
+              this.playTone(2550 + Math.random() * 350, 0.07, 'sine', 0.016);
+            }, 95);
+          }
+        }, 5600);
+      },
+
+      setMuted(muted) {
+        if (!this.masterGain || !this.ctx) return;
+        this.masterGain.gain.setTargetAtTime(muted ? 0 : 0.85, this.ctx.currentTime, 0.08);
+        if (!muted) {
+          this.ctx.resume().then(() => {
+            if (!this.ambienceStarted) {
+              this.startCafeAmbience();
+            } else {
+              this.startMusicLoop();
+            }
+          });
+        } else {
+          this.clearMusicLoops();
+        }
+      },
+
+      playTone(freq, duration = 0.12, type = 'sine', volume = 0.16, slideTo = null) {
+        const ctx = this.init();
+        if (!ctx || !state.soundOn) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideTo) {
+            osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+          }
+          gain.gain.setValueAtTime(volume, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + duration + 0.01);
+        } catch (e) {}
+      },
+
+      playPop(freq = 540) {
+        this.playTone(freq, 0.09, 'sine', 0.16, freq * 1.28);
+      },
+
+      playScoop() {
+        this.playTone(320, 0.09, 'triangle', 0.18, 520);
+        setTimeout(() => this.playTone(680, 0.11, 'sine', 0.15, 860), 75);
+      },
+
+      playPourBubble(fillPct) {
+        const base = 340 + fillPct * 2.4;
+        this.playTone(base, 0.08, 'sine', 0.15, base * 1.35);
+      },
+
+      playShake() {
+        const notes = [920, 1240, 1080, 1380, 990];
+        notes.forEach((f, i) => {
+          setTimeout(() => this.playTone(f, 0.075, 'triangle', 0.15, f * 0.88), i * 68);
+        });
+      },
+
+      playSealStamp() {
+        this.playTone(180, 0.11, 'triangle', 0.22, 110);
+        setTimeout(() => this.playTone(587.33, 0.16, 'sine', 0.18), 115);
+        setTimeout(() => this.playTone(880.00, 0.24, 'sine', 0.20), 215);
+      }
+    };
+
+    ['pointerdown', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, () => {
+        if (state.soundOn) CafeAudio.init();
+      }, { once: true });
+    });
+
+    // --- 4. TOAST FEEDBACK ---
+    let toastTimer = null;
+    function showShopToast(text) {
+      const el = document.getElementById('shopToast');
+      document.getElementById('shopToastMsg').textContent = text.toUpperCase();
+      el.classList.remove('opacity-0', '-translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', '-translate-y-2');
+      }, 2100);
+    }
+
+    // --- 5. STATION NAVIGATION ---
+    function switchStation(num) {
+      state.activeStation = Number(num);
+      document.querySelectorAll('.station-tab').forEach(tab => {
+        const isCurrent = Number(tab.dataset.station) === state.activeStation;
+        tab.classList.toggle('shop-btn-active', isCurrent);
+      });
+      document.querySelectorAll('.station-panel').forEach((panel, idx) => {
+        panel.classList.toggle('hidden', idx + 1 !== state.activeStation);
+      });
+      CafeAudio.playPop(520);
+    }
+
+    // --- 6. RENDER COUNTER CONTROLS ---
+    function renderAllStations() {
+      // Station 1A: Cup Shapes
+      document.getElementById('cupShapeGrid').innerHTML = CUP_SHAPES.map(c => {
+        const active = state.cupShape === c.id;
+        return `
+          <button type="button" data-shape="${c.id}"
+            class="cup-shape-btn shop-btn p-2.5 text-left flex flex-col justify-between gap-1.5 ${active ? 'shop-btn-active' : ''}">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[9px] font-bold px-2 py-0.5 rounded-full bg-cafe-wall border border-cafe-cocoa">${c.tag}</span>
+              <span class="font-mono text-xs font-bold">${active ? '★' : ''}</span>
+            </div>
+            <div class="font-serif text-base text-cafe-cocoa leading-tight">${c.name}</div>
+          </button>
+        `;
+      }).join('');
+
+      // Station 1B: Cup Prints
+      document.getElementById('cupPrintGrid').innerHTML = CUP_PRINTS.map(p => {
+        const active = state.cupPrint === p.id;
+        return `
+          <button type="button" data-print="${p.id}"
+            class="cup-print-btn shop-btn p-3 text-left flex flex-col justify-between gap-1.5 ${active ? 'shop-btn-active' : ''}">
+            <span class="font-serif text-base text-cafe-cocoa leading-tight">${p.name}</span>
+            <span class="font-mono text-[10px] text-cafe-cocoaSoft">${p.sub}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Station 1C: Straw Styles
+      document.getElementById('strawStyleGrid').innerHTML = STRAW_STYLES.map(s => {
+        const active = state.strawStyle === s.id;
+        const swatchBg = s.id === 'striped'
+          ? 'repeating-linear-gradient(45deg, #FFFDF9 0 4px, #D85C8A 4px 8px)'
+          : s.color;
+        return `
+          <button type="button" data-straw="${s.id}"
+            class="straw-style-btn shop-btn p-2.5 text-left flex items-center gap-2.5 ${active ? 'shop-btn-active' : ''}">
+            <span class="w-5 h-5 rounded-full border-[1.5px] border-cafe-cocoa shrink-0" style="background: ${swatchBg};"></span>
+            <span class="font-mono text-[11px] font-bold leading-tight">${s.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Station 2: Illustrated Glass Topping Jars
+      document.getElementById('toppingJarsGrid').innerHTML = TOPPING_JARS.map(jar => {
+        const active = state.toppings.includes(jar.id);
+        return `
+          <button type="button" data-jar="${jar.id}"
+            class="jar-btn shop-btn p-3 flex flex-col items-center text-center gap-2 ${active ? 'shop-btn-active' : ''}">
+            <svg class="w-16 h-20" viewBox="0 0 64 80" fill="none">
+              <rect x="18" y="6" width="28" height="8" rx="3" fill="#DDA87A" stroke="#3B2322" stroke-width="1.8" />
+              <circle cx="32" cy="4" r="3" fill="#B97F52" stroke="#3B2322" stroke-width="1.5" />
+              <path d="M16 16 H48 L51 24 V66 C51 71 47 74 42 74 H22 C17 74 13 71 13 66 V24 L16 16 Z"
+                    fill="#FFFDF9" stroke="#3B2322" stroke-width="1.8" />
+              <path d="M15 44 H49 V65 C49 69 46 72 42 72 H22 C18 72 15 69 15 65 V44 Z"
+                    fill="${jar.color}" opacity="0.9" />
+              <circle cx="23" cy="54" r="3.5" fill="${jar.highlight}" opacity="0.65" />
+              <circle cx="33" cy="58" r="3.5" fill="${jar.highlight}" opacity="0.65" />
+              <circle cx="41" cy="52" r="3.5" fill="${jar.highlight}" opacity="0.65" />
+              <circle cx="27" cy="64" r="3.5" fill="${jar.highlight}" opacity="0.65" />
+              <rect x="20" y="26" width="24" height="12" rx="2" fill="#FFDAE9" stroke="#3B2322" stroke-width="1.2" />
+              <line x1="24" y1="30" x2="40" y2="30" stroke="#3B2322" stroke-width="1.2" />
+              <line x1="26" y1="34" x2="38" y2="34" stroke="#3B2322" stroke-width="1.2" />
+            </svg>
+            <div>
+              <div class="font-serif text-base text-cafe-cocoa leading-tight">${jar.name}</div>
+              <div class="font-mono text-[10px] font-bold mt-0.5 ${active ? 'text-cafe-berry' : 'text-cafe-cocoaSoft'}">
+                ${active ? '✓ IN CUP (TAP TO REMOVE)' : '+ SCOOP IN'}
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Station 3: Tea Bases
+      document.getElementById('teaBaseGrid').innerHTML = TEA_BASES.map(t => {
+        const active = state.tea === t.id;
+        return `
+          <button type="button" data-tea="${t.id}"
+            class="tea-btn shop-btn p-2.5 text-left flex items-center gap-2.5 ${active ? 'shop-btn-active' : ''}">
+            <span class="w-6 h-6 rounded-full border-[1.8px] border-cafe-cocoa shrink-0"
+                  style="background: linear-gradient(135deg, ${t.milk[0]} 50%, ${t.clear[1]} 50%);"></span>
+            <div>
+              <div class="font-serif text-base text-cafe-cocoa leading-tight">${t.name}</div>
+              <div class="font-mono text-[10px] text-cafe-cocoaSoft">${t.note}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Station 3: Milk Options
+      document.getElementById('milkBaseGrid').innerHTML = MILK_OPTIONS.map(m => {
+        const active = state.milk === m.id;
+        return `
+          <button type="button" data-milk="${m.id}"
+            class="milk-btn shop-btn p-2.5 text-left flex flex-col justify-between ${active ? 'shop-btn-active' : ''}">
+            <div class="font-serif text-base text-cafe-cocoa leading-tight">${m.name}</div>
+            <div class="font-mono text-[10px] text-cafe-cocoaSoft mt-0.5">${m.tag.toUpperCase()}</div>
+          </button>
+        `;
+      }).join('');
+
+      // Station 3: Ice & Sweetness
+      document.getElementById('iceLevelRow').innerHTML = ICE_OPTIONS.map(i => `
+        <button type="button" data-ice="${i.id}"
+          class="ice-btn shop-btn py-2 font-mono text-[10px] font-bold text-center ${state.ice === i.id ? 'shop-btn-active' : ''}">
+          ${i.label}
+        </button>
+      `).join('');
+      const activeIce = ICE_OPTIONS.find(i => i.id === state.ice);
+      document.getElementById('iceBadgeLabel').textContent = activeIce ? activeIce.label : 'REGULAR';
+
+      document.getElementById('sweetLevelRow').innerHTML = SWEET_OPTIONS.map(s => `
+        <button type="button" data-sweet="${s}"
+          class="sweet-btn shop-btn py-2 font-mono text-[11px] font-bold text-center ${state.sweetness === s ? 'shop-btn-active' : ''}">
+          ${s}
+        </button>
+      `).join('');
+      document.getElementById('sweetBadgeLabel').textContent = state.sweetness;
+
+      // Station 4: Multi-Flavor Cold Foam Bar & Stencil Picker
+      document.getElementById('foamOptionsGrid').innerHTML = FOAM_OPTIONS.map(f => {
+        const active = state.foamType === f.id;
+        const swatchStyle = f.id === 'none'
+          ? 'background: repeating-linear-gradient(45deg, #FFFDF9 0 3px, #E5D5D8 3px 6px);'
+          : f.brulee
+            ? `background: linear-gradient(180deg, #C77B30 0% 32%, ${f.fill} 32% 100%);`
+            : `background-color: ${f.fill};`;
+        return `
+          <button type="button" data-foam="${f.id}"
+            class="foam-opt-btn shop-btn p-2.5 text-left flex items-center gap-2.5 ${active ? 'shop-btn-active' : ''}">
+            <span class="w-6 h-6 rounded-full border-[1.8px] border-cafe-cocoa shrink-0" style="${swatchStyle}"></span>
+            <div>
+              <div class="font-serif text-base text-cafe-cocoa leading-tight">${f.name}</div>
+              <div class="font-mono text-[9px] text-cafe-cocoaSoft">${f.sub}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('foamStencilPicker').classList.toggle('hidden', state.foamType === 'none');
+      document.getElementById('stencilBtnRow').innerHTML = FOAM_STENCILS.map(st => `
+        <button type="button" data-stencil="${st.id}"
+          class="stencil-btn shop-btn py-1.5 font-mono text-[10px] font-bold text-center ${state.foamStencil === st.id ? 'shop-btn-active' : ''}">
+          ${st.label}
+        </button>
+      `).join('');
+
+      bindStationControlEvents();
+    }
+
+    // --- 7. RENDER ILLUSTRATED CUTE BOBA CUP SVG ---
+    function renderCuteBobaCup() {
+      const shapeObj = CUP_SHAPES.find(s => s.id === state.cupShape) || CUP_SHAPES[0];
+      const teaObj = TEA_BASES.find(t => t.id === state.tea) || TEA_BASES[0];
+      const milkObj = MILK_OPTIONS.find(m => m.id === state.milk) || MILK_OPTIONS[0];
+      const iceObj = ICE_OPTIONS.find(i => i.id === state.ice) || ICE_OPTIONS[2];
+      const strawObj = STRAW_STYLES.find(s => s.id === state.strawStyle) || STRAW_STYLES[0];
+      const foamObj = FOAM_OPTIONS.find(f => f.id === state.foamType) || FOAM_OPTIONS[0];
+
+      document.getElementById('cupClipPath').setAttribute('d', shapeObj.path);
+      document.getElementById('cupBackShape').setAttribute('d', shapeObj.path);
+      document.getElementById('cupFrontOutline').setAttribute('d', shapeObj.path);
+
+      document.getElementById('strawBody').setAttribute('fill', strawObj.color);
+      document.getElementById('strawHeartTopper').setAttribute('opacity', state.strawStyle === 'heartglass' ? '1' : '0');
+
+      const palette = milkObj.isMilky ? teaObj.milk : teaObj.clear;
+      document.getElementById('gradStop1').setAttribute('stop-color', palette[0]);
+      document.getElementById('gradStop2').setAttribute('stop-color', palette[1]);
+      document.getElementById('gradStop3').setAttribute('stop-color', palette[2]);
+
+      const clampedFill = Math.max(20, Math.min(100, state.fillPercent));
+      const topY = 366 - (214 * (clampedFill / 100));
+      const h = 374 - topY;
+      document.getElementById('liquidFillRect').setAttribute('y', topY.toFixed(1));
+      document.getElementById('liquidFillRect').setAttribute('height', h.toFixed(1));
+      document.getElementById('liquidSurfaceOval').setAttribute('cy', topY.toFixed(1));
+      document.getElementById('fillReadout').textContent = `${Math.round(clampedFill)}%`;
+
+      const cloudRect = document.getElementById('milkSwirlCloud');
+      cloudRect.setAttribute('y', topY.toFixed(1));
+      cloudRect.setAttribute('opacity', state.isShaken ? (milkObj.cloud * 0.35) : milkObj.cloud);
+
+      const stripesGroup = document.getElementById('tigerStripesGroup');
+      if (milkObj.drizzle) {
+        stripesGroup.setAttribute('opacity', state.isShaken ? '0.45' : '0.92');
+        const c1 = milkObj.drizzle === 'berry' ? '#E0537A' : '#5A2812';
+        const c2 = milkObj.drizzle === 'berry' ? '#C73860' : '#471D0B';
+        const c3 = milkObj.drizzle === 'berry' ? '#F27C9D' : '#6E3318';
+        document.getElementById('stripePath1').setAttribute('stroke', c1);
+        document.getElementById('stripePath2').setAttribute('stroke', c2);
+        document.getElementById('stripePath3').setAttribute('stroke', c3);
+      } else {
+        stripesGroup.setAttribute('opacity', '0');
+      }
+
+      // Cold Foam Crown Color, Brûlée Crust & Stencil Art
+      const foamLayer = document.getElementById('foamCrownLayer');
+      const hasFoam = foamObj.id !== 'none';
+      foamLayer.setAttribute('opacity', hasFoam ? '1' : '0');
+      foamLayer.setAttribute('transform', `translate(0, ${(topY - 152).toFixed(1)})`);
+      if (hasFoam) {
+        document.getElementById('foamCrownBody').setAttribute('fill', foamObj.fill);
+        document.getElementById('bruleeCrustOverlay').setAttribute('opacity', foamObj.brulee ? '0.88' : '0');
+      }
+      renderFoamStencil();
+
+      const iceCoords = [
+        { x: 124, y: 178, r: -12 }, { x: 160, y: 174, r: 14 }, { x: 194, y: 182, r: -8 },
+        { x: 134, y: 208, r: 15 },  { x: 176, y: 210, r: -14 }, { x: 116, y: 224, r: 9 },
+        { x: 156, y: 236, r: -9 },  { x: 188, y: 232, r: 12 }, { x: 130, y: 252, r: -16 }
+      ];
+      let iceSvg = '';
+      for (let i = 0; i < iceObj.count; i++) {
+        const c = iceCoords[i];
+        const cy = Math.max(topY + 18, c.y);
+        iceSvg += `
+          <g transform="translate(${c.x}, ${cy}) rotate(${c.r})">
+            <rect x="-13" y="-13" width="26" height="26" rx="5" fill="#FFFDF9" fill-opacity="0.45" stroke="#3B2322" stroke-width="1.4" />
+            <line x1="-7" y1="-6" x2="5" y2="-6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+          </g>
+        `;
+      }
+      document.getElementById('cupIceLayer').innerHTML = iceSvg;
+
+      let topSvg = '';
+      const isBounce = (id) => state.lastAddedTopping === id ? 'topping-bounce' : '';
+
+      if (state.toppings.includes('pudding')) {
+        topSvg += `
+          <g class="${isBounce('pudding')}">
+            <path d="M 108 338 Q 134 324 160 338 T 212 337 L 208 366 L 112 366 Z" fill="#F5C45E" stroke="#3B2322" stroke-width="1.5" />
+            <path d="M 110 338 Q 134 325 160 338 T 210 337" fill="none" stroke="#9C5722" stroke-width="3" />
+          </g>
+        `;
+      }
+      if (state.toppings.includes('lychee')) {
+        const coords = [{x:126,y:322,r:-12},{x:152,y:316,r:14},{x:178,y:320,r:-8},{x:194,y:332,r:16},{x:138,y:340,r:8}];
+        topSvg += `<g class="${isBounce('lychee')}">` + coords.map(c =>
+          `<rect x="${c.x-9}" y="${c.y-9}" width="18" height="18" rx="4" transform="rotate(${c.r} ${c.x} ${c.y})" fill="#FFFDF9" fill-opacity="0.78" stroke="#3B2322" stroke-width="1.3" />`
+        ).join('') + `</g>`;
+      }
+      if (state.toppings.includes('aloe')) {
+        const coords = [{x:130,y:302,r:14},{x:160,y:298,r:-10},{x:186,y:304,r:12},{x:146,y:320,r:-6}];
+        topSvg += `<g class="${isBounce('aloe')}">` + coords.map(c =>
+          `<rect x="${c.x-8}" y="${c.y-8}" width="16" height="16" rx="3.5" transform="rotate(${c.r} ${c.x} ${c.y})" fill="#BDE0B4" fill-opacity="0.86" stroke="#3B2322" stroke-width="1.3" />`
+        ).join('') + `</g>`;
+      }
+      if (state.toppings.includes('crystal')) {
+        const coords = [{x:126,y:346},{x:144,y:352},{x:162,y:346},{x:180,y:351},{x:195,y:344}];
+        topSvg += `<g class="${isBounce('crystal')}">` + coords.map(c =>
+          `<circle cx="${c.x}" cy="${c.y}" r="7.5" fill="#F5EFE6" fill-opacity="0.88" stroke="#3B2322" stroke-width="1.3" />
+           <circle cx="${c.x-2.2}" cy="${c.y-2.2}" r="1.8" fill="#FFFFFF" />`
+        ).join('') + `</g>`;
+      }
+      if (state.toppings.includes('popping')) {
+        const coords = [{x:122,y:334},{x:140,y:328},{x:160,y:332},{x:180,y:328},{x:196,y:335},{x:134,y:350},{x:172,y:350}];
+        topSvg += `<g class="${isBounce('popping')}">` + coords.map(c =>
+          `<circle cx="${c.x}" cy="${c.y}" r="7.5" fill="#E0537A" stroke="#3B2322" stroke-width="1.3" />
+           <circle cx="${c.x-2.2}" cy="${c.y-2.2}" r="2" fill="#FFD1DF" />`
+        ).join('') + `</g>`;
+      }
+      if (state.toppings.includes('pearls')) {
+        const coords = [
+          {x:122,y:355},{x:137,y:357},{x:152,y:356},{x:167,y:357},{x:182,y:356},{x:197,y:354},
+          {x:130,y:342},{x:145,y:343},{x:160,y:342},{x:175,y:343},{x:190,y:341},{x:152,y:329},{x:168,y:330}
+        ];
+        topSvg += `<g class="${isBounce('pearls')}">` + coords.map(c =>
+          `<circle cx="${c.x}" cy="${c.y}" r="7.6" fill="#3B2322" />
+           <circle cx="${c.x-2.3}" cy="${c.y-2.3}" r="1.7" fill="#A67C72" />`
+        ).join('') + `</g>`;
+      }
+      document.getElementById('cupToppingsLayer').innerHTML = topSvg;
+
+      renderCuteCupPrint();
+      renderCupLidAndSeal();
+    }
+
+    function renderFoamStencil() {
+      const layer = document.getElementById('foamStencilLayer');
+      if (state.foamStencil === 'bear') {
+        layer.innerHTML = `
+          <g transform="translate(160, 165)" fill="#7A493A" opacity="0.78">
+            <circle cx="-6" cy="-5" r="2.6" />
+            <circle cx="6" cy="-5" r="2.6" />
+            <ellipse cx="0" cy="0" rx="7.5" ry="5.5" />
+          </g>
+        `;
+      } else if (state.foamStencil === 'heart') {
+        layer.innerHTML = `
+          <path d="M160 169 C153 161 146 166 153 173 L160 178 L167 173 C174 166 167 161 160 169 Z"
+                fill="#D85C8A" opacity="0.82" />
+        `;
+      } else if (state.foamStencil === 'star') {
+        layer.innerHTML = `
+          <polygon points="160,158 162,163 168,163 163,167 165,172 160,169 155,172 157,167 152,163 158,163"
+                   fill="#8F5B34" opacity="0.88" />
+        `;
+      } else {
+        layer.innerHTML = `
+          <circle cx="132" cy="165" r="1.8" fill="#6E9B56" />
+          <circle cx="156" cy="168" r="2" fill="#D85C8A" />
+          <circle cx="182" cy="164" r="1.8" fill="#6E9B56" />
+          <circle cx="146" cy="161" r="1.5" fill="#B97F52" />
+          <circle cx="170" cy="170" r="1.6" fill="#D85C8A" />
+        `;
+      }
+    }
+
+    function renderCuteCupPrint() {
+      const layer = document.getElementById('cuteCupPrintLayer');
+      const safeName = (state.cupName || 'Mimi').trim().slice(0, 12);
+
+      if (state.cupPrint === 'strawberry') {
+        layer.innerHTML = `
+          <g transform="translate(160, 245)">
+            <path d="M0 0 C-14 -12 -24 4 -4 4 C-18 14 -8 22 0 6 C8 22 18 14 4 4 C24 4 14 -12 0 0 Z"
+                  fill="#FFDAE9" stroke="#3B2322" stroke-width="1.6" stroke-linejoin="round" />
+            <circle cx="0" cy="2" r="3.5" fill="#D85C8A" stroke="#3B2322" stroke-width="1.4" />
+            <g transform="translate(-32, 22) rotate(-12)">
+              <path d="M0 -6 C7 -6 9 4 0 11 C-9 4 -7 -6 0 -6 Z" fill="#E0537A" stroke="#3B2322" stroke-width="1.5" />
+              <path d="M-5 -6 L0 -2 L5 -6" fill="none" stroke="#6E9B56" stroke-width="2" />
+            </g>
+            <g transform="translate(32, 22) rotate(12)">
+              <path d="M0 -6 C7 -6 9 4 0 11 C-9 4 -7 -6 0 -6 Z" fill="#E0537A" stroke="#3B2322" stroke-width="1.5" />
+              <path d="M-5 -6 L0 -2 L5 -6" fill="none" stroke="#6E9B56" stroke-width="2" />
+            </g>
+            <rect x="-36" y="34" width="72" height="22" rx="11" fill="#FFFDF9" fill-opacity="0.92" stroke="#3B2322" stroke-width="1.5" />
+            <text x="0" y="49" text-anchor="middle" font-family="Caveat, cursive" font-size="16" font-weight="bold" fill="#3B2322">${safeName}</text>
+          </g>
+        `;
+      } else if (state.cupPrint === 'kitty') {
+        layer.innerHTML = `
+          <g transform="translate(160, 250)">
+            <ellipse cx="-26" cy="6" rx="8" ry="5" fill="#FF9EBB" opacity="0.85" />
+            <ellipse cx="26" cy="6" rx="8" ry="5" fill="#FF9EBB" opacity="0.85" />
+            <circle cx="-17" cy="-3" r="3.5" fill="#3B2322" />
+            <circle cx="17" cy="-3" r="3.5" fill="#3B2322" />
+            <circle cx="-18" cy="-4.2" r="1.2" fill="#FFFFFF" />
+            <circle cx="16" cy="-4.2" r="1.2" fill="#FFFFFF" />
+            <ellipse cx="0" cy="2" rx="3" ry="2" fill="#D85C8A" />
+            <path d="M-6 6 Q-3 10 0 6 Q3 10 6 6" fill="none" stroke="#3B2322" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="-38" y1="0" x2="-28" y2="2" stroke="#3B2322" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="-38" y1="6" x2="-28" y2="6" stroke="#3B2322" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="28" y1="2" x2="38" y2="0" stroke="#3B2322" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="28" y1="6" x2="38" y2="6" stroke="#3B2322" stroke-width="1.5" stroke-linecap="round" />
+            <text x="0" y="28" text-anchor="middle" font-family="Caveat, cursive" font-size="18" font-weight="bold" fill="#3B2322">♡ ${safeName} ♡</text>
+          </g>
+        `;
+      } else if (state.cupPrint === 'cloud') {
+        layer.innerHTML = `
+          <g transform="translate(160, 248)">
+            <path d="M-24 10 C-32 10 -36 0 -28 -5 C-26 -16 -10 -18 -4 -10 C4 -18 20 -15 22 -4 C32 -2 30 10 20 10 Z"
+                  fill="#FFFDF9" stroke="#3B2322" stroke-width="1.7" />
+            <path d="M-11 -1 Q-8 2 -5 -1" fill="none" stroke="#3B2322" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M5 -1 Q8 2 11 -1" fill="none" stroke="#3B2322" stroke-width="1.5" stroke-linecap="round" />
+            <polygon points="-34,-18 -32,-13 -27,-13 -31,-10 -29,-5 -34,-8 -39,-5 -37,-10 -41,-13 -36,-13" fill="#F5C45E" stroke="#3B2322" stroke-width="1.2" />
+            <polygon points="34,-16 36,-12 40,-12 37,-9 38,-5 34,-7 30,-5 31,-9 28,-12 32,-12" fill="#FFDAE9" stroke="#3B2322" stroke-width="1.2" />
+            <text x="0" y="30" text-anchor="middle" font-family="Caveat, cursive" font-size="18" font-weight="bold" fill="#3B2322">${safeName}</text>
+          </g>
+        `;
+      } else {
+        layer.innerHTML = `
+          <g transform="translate(160, 255)">
+            <path d="M-64 -26 L64 -26 L59 28 L-59 28 Z" fill="url(#ginghamPat)" stroke="#3B2322" stroke-width="1.8" />
+            <rect x="-44" y="-15" width="88" height="30" rx="8" fill="#FFFDF9" stroke="#3B2322" stroke-width="1.6" />
+            <text x="0" y="6" text-anchor="middle" font-family="Caveat, cursive" font-size="21" font-weight="bold" fill="#3B2322">${safeName}</text>
+          </g>
+        `;
+      }
+    }
+
+    function renderCupLidAndSeal() {
+      const lidLayer = document.getElementById('cupLidLayer');
+      const sealLayer = document.getElementById('sealedFilmLid');
+      sealLayer.setAttribute('opacity', state.isSealed ? '1' : '0');
+
+      if (state.cupShape === 'bear') {
+        lidLayer.innerHTML = `
+          <g>
+            <circle cx="114" cy="86" r="15" fill="#FFFDF9" fill-opacity="0.85" stroke="#3B2322" stroke-width="2" />
+            <circle cx="114" cy="86" r="8" fill="#FFDAE9" />
+            <circle cx="206" cy="86" r="15" fill="#FFFDF9" fill-opacity="0.85" stroke="#3B2322" stroke-width="2" />
+            <circle cx="206" cy="86" r="8" fill="#FFDAE9" />
+            <path d="M 88 128 C 92 78 228 78 232 128" fill="#FFFFFF" fill-opacity="0.32" stroke="#3B2322" stroke-width="2" />
+            <rect x="82" y="126" width="156" height="8" rx="4" fill="#FFFDF9" stroke="#3B2322" stroke-width="2" />
+          </g>
+        `;
+      } else if (state.cupShape === 'bunny') {
+        lidLayer.innerHTML = `
+          <g>
+            <ellipse cx="122" cy="68" rx="9" ry="26" transform="rotate(-12 122 68)" fill="#FFFDF9" stroke="#3B2322" stroke-width="2" />
+            <ellipse cx="122" cy="70" rx="4.5" ry="18" transform="rotate(-12 122 70)" fill="#FFDAE9" />
+            <ellipse cx="198" cy="68" rx="9" ry="26" transform="rotate(12 198 68)" fill="#FFFDF9" stroke="#3B2322" stroke-width="2" />
+            <ellipse cx="198" cy="70" rx="4.5" ry="18" transform="rotate(12 198 70)" fill="#FFDAE9" />
+            <path d="M 90 128 C 94 82 226 82 230 128" fill="#FFFFFF" fill-opacity="0.32" stroke="#3B2322" stroke-width="2" />
+            <rect x="84" y="126" width="152" height="8" rx="4" fill="#FFFDF9" stroke="#3B2322" stroke-width="2" />
+          </g>
+        `;
+      } else if (state.cupShape === 'ribbon') {
+        lidLayer.innerHTML = `
+          <g>
+            <rect x="88" y="118" width="144" height="10" rx="5" fill="#FFDAE9" stroke="#3B2322" stroke-width="2" />
+            <g transform="translate(115, 118)">
+              <path d="M0 0 C-10 -9 -18 3 -3 3 C-13 11 -6 16 0 4 C6 16 13 11 3 3 C18 3 10 -9 0 0 Z"
+                    fill="#D85C8A" stroke="#3B2322" stroke-width="1.5" />
+            </g>
+          </g>
+        `;
+      } else {
+        lidLayer.innerHTML = `
+          <g>
+            <path d="M 94 130 C 102 86 218 86 226 130" fill="#FFFFFF" fill-opacity="0.32" stroke="#3B2322" stroke-width="2" />
+            <rect x="86" y="128" width="148" height="8" rx="4" fill="#FFFDF9" stroke="#3B2322" stroke-width="2" />
+          </g>
+        `;
+      }
+    }
+
+    // --- 8. UPDATE ORDER RECEIPT, TASTING NOTE & LOYALTY PUNCH CARD ---
+    function generateTastingNote(teaObj, milkObj, foamObj) {
+      if (foamObj.id === 'brulee') return `Caramelized sugar-torched custard cloud over ${teaObj.note.toLowerCase()} tea.`;
+      if (foamObj.id === 'strawberry') return `Whipped pastel strawberry cream floating atop ${teaObj.name.toLowerCase()}.`;
+      if (foamObj.id === 'matcha') return `Earthy Kyoto matcha cold foam layered over ${teaObj.note.toLowerCase()} tea.`;
+      if (foamObj.id === 'taro') return `Sweet purple taro velvet cloud swirled over ${teaObj.name.toLowerCase()}.`;
+      if (foamObj.id === 'cheese') return `Silky salted cream crown over ${teaObj.note.toLowerCase()} tea.`;
+      if (milkObj.id === 'tiger') return `Velvety brown sugar caramel ribbons with ${teaObj.note.toLowerCase()} depth.`;
+      if (milkObj.id === 'berryswirl') return `Sweet strawberry jam ribbons swirled into ${teaObj.name.toLowerCase()}.`;
+      if (!milkObj.isMilky) return `Crisp, refreshing iced ${teaObj.name.toLowerCase()} with bright botanical notes.`;
+      return `Smooth & comforting ${teaObj.name.toLowerCase()} blended with ${milkObj.name.toLowerCase()}.`;
+    }
+
+    function updateReceiptSummary() {
+      const shapeObj = CUP_SHAPES.find(s => s.id === state.cupShape);
+      const teaObj = TEA_BASES.find(t => t.id === state.tea);
+      const milkObj = MILK_OPTIONS.find(m => m.id === state.milk);
+      const iceObj = ICE_OPTIONS.find(i => i.id === state.ice);
+      const foamObj = FOAM_OPTIONS.find(f => f.id === state.foamType) || FOAM_OPTIONS[0];
+      const safeName = (state.cupName || 'Mimi').trim().toUpperCase();
+
+      const toppingNames = state.toppings.map(id => {
+        const j = TOPPING_JARS.find(x => x.id === id);
+        return j ? j.name.toUpperCase() : id.toUpperCase();
+      });
+
+      const drinkName = `${milkObj.tag} ${teaObj.name}${state.toppings.includes('pearls') ? ' Boba' : ' Tea'}`;
+
+      document.getElementById('ticketRailLabel').textContent =
+        `ORDER #${String(state.orderNo).padStart(3, '0')} • FOR: ${safeName}`;
+      document.getElementById('receiptTitle').textContent = drinkName;
+      document.getElementById('recCupStyle').textContent = shapeObj.name.toUpperCase();
+      document.getElementById('recTeaMilk').textContent = `${teaObj.name.toUpperCase()} + ${milkObj.tag.toUpperCase()}`;
+      document.getElementById('recIceSweet').textContent = `${iceObj.label} / ${state.sweetness}`;
+      document.getElementById('recFoam').textContent = foamObj.id === 'none' ? 'NONE' : foamObj.name.toUpperCase();
+      document.getElementById('recToppings').textContent = toppingNames.length ? toppingNames.join(', ') : 'NONE';
+      document.getElementById('tastingNoteText').textContent = generateTastingNote(teaObj, milkObj, foamObj);
+
+      document.getElementById('cupStatusBadge').textContent = state.isSealed ? 'SEALED & READY ★' : 'UNSEALED CUP';
+      document.getElementById('sealedBadgeStamp').classList.toggle('hidden', !state.isSealed);
+
+      document.getElementById('punchCountText').textContent = state.punches;
+      let punchesHtml = '';
+      for (let i = 1; i <= 5; i++) {
+        const stamped = i <= state.punches;
+        punchesHtml += `
+          <span class="w-6 h-6 rounded-full border-[1.5px] border-cafe-cocoa flex items-center justify-center font-mono text-[10px] font-bold transition-transform ${stamped ? 'bg-cafe-pink text-cafe-berry scale-105' : 'bg-cafe-wall text-cafe-cocoa/30'}">
+            ${stamped ? '★' : i}
+          </span>
+        `;
+      }
+      document.getElementById('loyaltyPunchesRow').innerHTML = punchesHtml;
+    }
+
+    // --- 9. INTERACTIVE ACTIONS (POUR, SHAKE, HEAT-SEAL, EXPORT PNG) ---
+    let pourTimer = null;
+    function startPouring() {
+      if (state.fillPercent >= 100) state.fillPercent = 25;
+      state.isSealed = false;
+      CafeAudio.playPourBubble(state.fillPercent);
+      clearInterval(pourTimer);
+      pourTimer = setInterval(() => {
+        if (state.fillPercent < 100) {
+          state.fillPercent = Math.min(100, state.fillPercent + 5);
+          renderCuteBobaCup();
+          if (state.fillPercent % 15 === 0) CafeAudio.playPourBubble(state.fillPercent);
+        } else {
+          stopPouring();
+          showShopToast('CUP FILLED TO THE BRIM!');
+        }
+      }, 45);
+    }
+
+    function stopPouring() {
+      clearInterval(pourTimer);
+      pourTimer = null;
+      updateReceiptSummary();
+    }
+
+    function triggerShake() {
+      const zone = document.getElementById('cupTapZone');
+      const fx = document.getElementById('shakeSwirlFx');
+      CafeAudio.playShake();
+      zone.classList.remove('cup-shaking');
+      void zone.offsetWidth;
+      zone.classList.add('cup-shaking');
+      fx.setAttribute('opacity', '0.9');
+      state.isShaken = true;
+      renderCuteBobaCup();
+      setTimeout(() => {
+        zone.classList.remove('cup-shaking');
+        fx.setAttribute('opacity', '0');
+      }, 680);
+    }
+
+    function triggerHeatSeal() {
+      const arm = document.getElementById('heatSealerArm');
+      const card = document.getElementById('receiptCardBox');
+      CafeAudio.playSealStamp();
+
+      arm.classList.remove('sealer-stamping');
+      void arm.offsetWidth;
+      arm.classList.add('sealer-stamping');
+
+      if (!state.isSealed) {
+        state.punches = state.punches >= 5 ? 1 : state.punches + 1;
+      }
+      state.isSealed = true;
+      state.fillPercent = 100;
+      renderCuteBobaCup();
+      updateReceiptSummary();
+
+      card.classList.remove('ticket-appear');
+      void card.offsetWidth;
+      card.classList.add('ticket-appear');
+
+      showShopToast(state.punches === 5 ? '5/5 STAMPS! FREE DRINK UNLOCKED ★' : 'CUP HEAT-SEALED & STAMPED!');
+    }
+
+    function downloadDrinkCardPng() {
+      const canvas = document.getElementById('drinkCardCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+
+      ctx.fillStyle = state.goldenHour ? '#FBEBD8' : '#FFF5F7';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = '#3B2322';
+      ctx.fillRect(68, 58, W - 120, H - 100);
+      ctx.fillStyle = '#FFFDF9';
+      ctx.fillRect(58, 48, W - 120, H - 100);
+      ctx.strokeStyle = '#3B2322';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(58, 48, W - 120, H - 100);
+
+      ctx.fillStyle = '#FFDAE9';
+      ctx.fillRect(60, 50, W - 124, 110);
+      ctx.beginPath();
+      ctx.moveTo(58, 160);
+      ctx.lineTo(W - 62, 160);
+      ctx.stroke();
+
+      ctx.fillStyle = '#3B2322';
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 34px Georgia, serif';
+      ctx.fillText('Momo & Pearl Boba Atelier', W / 2, 106);
+
+      ctx.font = 'bold 18px "Space Mono", monospace';
+      ctx.fillStyle = '#B33E6A';
+      const safeName = (state.cupName || 'Mimi').trim().toUpperCase();
+      ctx.fillText(`ORDER #${String(state.orderNo).padStart(3, '0')} • PREPARED FOR ${safeName}`, W / 2, 140);
+
+      const svgEl = document.getElementById('cuteBobaSvg');
+      const xml = new XMLSerializer().serializeToString(svgEl);
+      const svg64 = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(xml)));
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, W / 2 - 140, 170, 280, 355);
+
+        ctx.fillStyle = '#3B2322';
+        ctx.font = 'bold 30px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(document.getElementById('receiptTitle').textContent, W / 2, 565);
+
+        ctx.fillStyle = '#6B4845';
+        ctx.font = 'italic 16px Georgia, serif';
+        ctx.fillText(`"${document.getElementById('tastingNoteText').textContent}"`, W / 2, 598);
+
+        const rows = [
+          ['CUP STYLE', document.getElementById('recCupStyle').textContent],
+          ['TEA & MILK', document.getElementById('recTeaMilk').textContent],
+          ['ICE / SWEET', document.getElementById('recIceSweet').textContent],
+          ['COLD FOAM', document.getElementById('recFoam').textContent],
+          ['TOPPINGS', document.getElementById('recToppings').textContent]
+        ];
+        let y = 648;
+        rows.forEach(([k, v]) => {
+          ctx.textAlign = 'left';
+          ctx.font = '18px "Space Mono", monospace';
+          ctx.fillStyle = '#6B4845';
+          ctx.fillText(k, 105, y);
+
+          ctx.textAlign = 'right';
+          ctx.font = 'bold 18px "Space Mono", monospace';
+          ctx.fillStyle = '#3B2322';
+          ctx.fillText(v.slice(0, 28), W - 105, y);
+          y += 42;
+        });
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#D85C8A';
+        ctx.font = 'bold 19px "Space Mono", monospace';
+        ctx.fillText(`★ STAMP CARD: ${state.punches}/5 • MOMO & PEARL ★`, W / 2, H - 80);
+
+        const link = document.createElement('a');
+        link.download = `momo-pearl-${safeName.toLowerCase()}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        CafeAudio.playPop(760);
+        showShopToast('SAVED CUTE DRINK CARD PNG!');
+      };
+      img.src = svg64;
+    }
+
+    // --- 10. EVENT WIRING ---
+    function bindStationControlEvents() {
+      document.querySelectorAll('.cup-shape-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.cupShape = b.dataset.shape;
+          CafeAudio.playPop(540);
+          syncAll();
+        });
+      });
+
+      document.querySelectorAll('.cup-print-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.cupPrint = b.dataset.print;
+          CafeAudio.playPop(600);
+          syncAll();
+        });
+      });
+
+      document.querySelectorAll('.straw-style-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.strawStyle = b.dataset.straw;
+          CafeAudio.playPop(650);
+          syncAll();
+        });
+      });
+
+      document.querySelectorAll('.jar-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const id = b.dataset.jar;
+          if (state.toppings.includes(id)) {
+            state.toppings = state.toppings.filter(t => t !== id);
+            state.lastAddedTopping = null;
+            CafeAudio.playPop(400);
+          } else {
+            state.toppings.push(id);
+            state.lastAddedTopping = id;
+            CafeAudio.playScoop();
+          }
+          syncAll();
+        });
+      });
+
+      document.querySelectorAll('.tea-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.tea = b.dataset.tea;
+          state.isShaken = false;
+          CafeAudio.playPop(480);
+          syncAll();
+        });
+      });
+
+      document.querySelectorAll('.milk-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.milk = b.dataset.milk;
+          state.isShaken = false;
+          CafeAudio.playPop(530);
+          syncAll();
+        });
+      });
+
+      document.querySelectorAll('.ice-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.ice = b.dataset.ice;
+          CafeAudio.playTone(1350, 0.06, 'triangle', 0.14);
+          syncAll();
+        });
+      });
+
+      document.querySelectorAll('.sweet-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.sweetness = b.dataset.sweet;
+          CafeAudio.playPop(590);
+          syncAll();
+        });
+      });
+
+      document.querySelectorAll('.foam-opt-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.foamType = b.dataset.foam;
+          CafeAudio.playPop(state.foamType === 'none' ? 420 : 640);
+          syncAll();
+        });
+      });
+
+      document.querySelectorAll('.stencil-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.foamStencil = b.dataset.stencil;
+          CafeAudio.playPop(660);
+          syncAll();
+        });
+      });
+    }
+
+    function syncAll() {
+      renderAllStations();
+      renderCuteBobaCup();
+      updateReceiptSummary();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncAll();
+
+      // Cafe Song Track Switcher
+      document.querySelectorAll('.song-track-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const track = btn.dataset.song;
+          CafeAudio.setSongTrack(track);
+          CafeAudio.playPop(track === 'poppy' ? 740 : track === 'bossa' ? 620 : 500);
+          const label = track === 'poppy' ? 'POPPY CAFE BEAT' : track === 'bossa' ? 'SUNNY BOSSA GROOVE' : 'COZY LO-FI CHORDS';
+          showShopToast(`NOW PLAYING: ${label}`);
+        });
+      });
+
+      // Station Tabs & Next Buttons
+      document.querySelectorAll('.station-tab').forEach(tab => {
+        tab.addEventListener('click', () => switchStation(tab.dataset.station));
+      });
+      document.querySelectorAll('.next-station-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchStation(btn.dataset.nextStation));
+      });
+
+      // Live Cup Name Tag Input
+      document.getElementById('cupNameInput').addEventListener('input', (e) => {
+        state.cupName = e.target.value;
+        renderCuteCupPrint();
+        updateReceiptSummary();
+      });
+
+      // Clear Toppings
+      document.getElementById('emptyToppingsBtn').addEventListener('click', () => {
+        state.toppings = [];
+        state.lastAddedTopping = null;
+        CafeAudio.playPop(380);
+        syncAll();
+      });
+
+      // Tap Cup Directly to Shake
+      const cupZone = document.getElementById('cupTapZone');
+      cupZone.addEventListener('click', triggerShake);
+      cupZone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerShake();
+        }
+      });
+
+      // Hold-to-Pour Buttons
+      ['pourHoldBtn', 'stationPourBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('mousedown', startPouring);
+        el.addEventListener('touchstart', (e) => { e.preventDefault(); startPouring(); });
+      });
+      window.addEventListener('mouseup', stopPouring);
+      window.addEventListener('touchend', stopPouring);
+
+      // Shake Buttons
+      document.getElementById('shakeCupBtn').addEventListener('click', triggerShake);
+      document.getElementById('stationShakeBtn').addEventListener('click', triggerShake);
+
+      // Heat-Seal Lid Buttons
+      document.getElementById('sealCupBtn').addEventListener('click', triggerHeatSeal);
+      document.getElementById('stationSealBtn').addEventListener('click', triggerHeatSeal);
+
+      // Save Drink Card PNG
+      document.getElementById('downloadCardBtn').addEventListener('click', downloadDrinkCardPng);
+
+      // Cafe Lighting Toggle
+      document.getElementById('lightingBtn').addEventListener('click', () => {
+        state.goldenHour = !state.goldenHour;
+        document.body.classList.toggle('golden-hour', state.goldenHour);
+        document.getElementById('lightingBtnText').textContent = state.goldenHour ? 'GOLDEN HOUR' : 'DAYLIGHT';
+        CafeAudio.playPop(state.goldenHour ? 460 : 620);
+        showShopToast(state.goldenHour ? 'GOLDEN HOUR CAFE LIGHTS ON' : 'MORNING DAYLIGHT ON');
+      });
+
+      // Barista Pick Surprise Button
+      document.getElementById('surpriseMeBtn').addEventListener('click', () => {
+        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        state.cupShape = pick(CUP_SHAPES).id;
+        state.cupPrint = pick(CUP_PRINTS).id;
+        state.strawStyle = pick(STRAW_STYLES).id;
+        state.tea = pick(TEA_BASES).id;
+        state.milk = pick(MILK_OPTIONS).id;
+        state.ice = pick(ICE_OPTIONS).id;
+        state.sweetness = pick(SWEET_OPTIONS);
+        state.foamType = pick(FOAM_OPTIONS).id;
+        state.foamStencil = pick(FOAM_STENCILS).id;
+        state.isSealed = false;
+        state.fillPercent = 100;
+        state.orderNo = Math.floor(12 + Math.random() * 86);
+
+        const shuffled = [...TOPPING_JARS].sort(() => 0.5 - Math.random());
+        state.toppings = shuffled.slice(0, 2).map(j => j.id);
+        state.lastAddedTopping = state.toppings[0];
+
+        syncAll();
+        triggerShake();
+        showShopToast('BARISTA SPECIAL MIXED!');
+      });
+
+      // Cafe Audio Toggle
+      document.getElementById('soundBtn').addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        const btn = document.getElementById('soundBtn');
+        btn.classList.toggle('shop-btn-active', state.soundOn);
+        document.getElementById('soundIconOn').classList.toggle('hidden', !state.soundOn);
+        document.getElementById('soundIconOff').classList.toggle('hidden', state.soundOn);
+        document.getElementById('soundBtnText').textContent = state.soundOn ? 'AUDIO: ON' : 'AUDIO: OFF';
+
+        if (state.soundOn) {
+          CafeAudio.init();
+          CafeAudio.setMuted(false);
+          CafeAudio.playPop(640);
+          showShopToast('CAFE AUDIO & MUSIC ON');
+        } else {
+          CafeAudio.setMuted(true);
+          showShopToast('CAFE AUDIO MUTED');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
